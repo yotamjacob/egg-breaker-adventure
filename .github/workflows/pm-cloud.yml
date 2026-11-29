@@ -33,7 +33,7 @@ on:
       task:
         description: 'Which PM task to run now'
         type: choice
-        options: [monday, thursday, xpost, youtube]
+        options: [check, monday, thursday, xpost, youtube]
       force:
         description: 'Run even if this task already ran today'
         type: boolean
@@ -118,13 +118,20 @@ jobs:
             thursday) F=agents/routine-thursday.txt; M=claude-opus-5-5 ;;
             xpost) F=agents/routine-x-cloud.txt; M=claude-sonnet-5-5 ;;
             youtube) F=agents/routine-youtube.txt; M=claude-sonnet-5-5 ;;
+            check)
+              # Posts nothing: logins from the cloud + Claude/Composio reachability.
+              node tools/x-post.js check || echo "X CHECK FAILED"
+              node tools/yt-upload.js check || echo "YOUTUBE CHECK FAILED"
+              claude -p "Health check only, change nothing, send nothing. Call COMPOSIO_MANAGE_CONNECTIONS with action list for the toolkits gmail and google_search_console and reply with one line per account: toolkit, id, status. Nothing else." \
+                --mcp-config "$RUNNER_TEMP/mcp.json" --model claude-sonnet-5-5 --dangerously-skip-permissions --output-format text
+              exit 0 ;;
             *) echo "unknown task $PM_TASK"; exit 1 ;;
           esac
           claude -p "You are running in GitHub Actions (GITHUB_ACTIONS=true) in a checkout of yotamjacob/egg-breaker-adventure on main. Read $F and follow it exactly, end to end. Git push and gh already work here (GH_TOKEN is set; skip any GIT_ASKPASS / gh auth token setup lines). Secrets are in the environment; never print them. Finish with a one-paragraph summary." \
             --mcp-config "$RUNNER_TEMP/mcp.json" --model "$M" --dangerously-skip-permissions --output-format text | tee "$RUNNER_TEMP/claude.txt"
 
       - name: Record the run
-        if: steps.guard.outputs.go == 'true' && success()
+        if: steps.guard.outputs.go == 'true' && success() && steps.pick.outputs.task != 'check'
         run: |
           git pull -q --rebase origin main || true
           echo "${{ steps.pick.outputs.day }} ${{ steps.pick.outputs.task }} ok $(date -u +%H:%MZ) ${{ github.run_id }}" >> agents/cloud-runs.log
@@ -133,10 +140,10 @@ jobs:
           git push -q origin HEAD:main
 
       - name: Keep screenshots on failure
-        if: failure()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pm-cloud-failure
+          name: pm-cloud-screens
           path: |
             xpost-error.png
             yt-error.png
