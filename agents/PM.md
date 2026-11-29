@@ -1,33 +1,40 @@
 # PM brain: Egg Smash Adventures
 Read this first in every session and scheduled run; update it last. Keep it under ~120 lines:
 replace stale lines instead of appending. History lives in git, durable lessons in LEARNINGS.md,
-rules and architecture in CLAUDE.md. Memory notes (server-side) hold owner decisions and accesses.
+rules and architecture in CLAUDE.md. Since 2026-11-29 the PM runs from a NEW Claude account on the
+owner's Mac (Claude Desktop); there are no server-side memory notes any more: this file IS the state.
 
 ## Mandate (owner, 2026-11-26)
 - Claude = PM. Goals: discoverability + higher Play score. Revenue not a goal.
 - Merge to main allowed when tests + CI are green. Gameplay/economy/UI changes: propose by e-mail first.
 - Android build: owner builds on the Mac, max once a week, on request.
-- Reports to yotamjacob@gmail.com. Never burn the usage limit; pause and e-mail if close.
+- Reports to yotamjacob@gmail.com, from the game mailbox. Every reply ends "Current version: X.Y.Z". Never burn the usage limit; pause and e-mail if close.
 - Blocked by missing access: tell the owner the exact switch to grant it, not a manual chore.
-- Owner prefers step-by-step, one step per message, and ready-to-paste Claude Code desktop prompts for browser chores.
+- Owner prefers step-by-step, one step per message, and ready-to-paste Claude Desktop prompts for browser chores.
 - Free only. No paid APIs (X API rejected 2026-11-27).
+- Log progress, decisions and ideas in this file and LEARNINGS.md as you go, so a fresh session can resume (owner, 2026-11-29).
 
-## Scheduled tasks (NONE active since 2026-11-29; recreate in the new account from these prompts)
-| Task | When (Israel) | Prompt file |
-|---|---|---|
-| Monday health + analytics | Mon 07:41 | agents/routine-monday.txt |
-| Thursday discovery + social (drafts X posts) | Thu 08:23 | agents/routine-thursday.txt |
-| X posting + engagement (hosted browser) | Tue/Wed/Fri/Sun 10:30; posts Tue+Fri only | agents/routine-x-cloud.txt |
-This session cannot edit task prompts (permission checker refuses). Change the .txt file, then
-ask the owner to paste it into the task's Edit dialog.
+## Scheduled tasks (Claude Desktop scheduled tasks on the owner's Mac; run only while the app is open)
+Cloud routines are not an option: the account's cloud environment blocks connect.composio.dev.
+The Mac clock is America/Guatemala (UTC-6); crons are Mac time. Israel DST (2027-03-26) shifts them 1 h earlier.
+| Task id | When (Israel) | Cron (Mac) | Prompt file |
+|---|---|---|---|
+| egg-smash-monday | Mon 07:41 | 41 23 * * 0 | agents/routine-monday.txt |
+| egg-smash-thursday | Thu 08:23 | 23 0 * * 4 | agents/routine-thursday.txt |
+X posting task: not recreated (X paused). agents/routine-x-cloud.txt is the old cloud version, reference only.
+The task's stored prompt just says "follow agents/routine-<day>.txt", so edit the .txt file, not the task.
 
-## Access map (details in memory note reference-analytics-access)
-- Search Console sc-domain:eggbreakeradventure.com, Bing https://eggbreakeradventure.com/: Composio. OK
+## Access map (Composio: always pass the account id; game properties only)
+- GitHub: personal account only. GIT_ASKPASS=.git/askpass.sh (untracked; prints `gh auth token --user yotamjacob`), GH_TOKEN="$(gh auth token --user yotamjacob)". The active gh login and ssh key are the owner's WORK account: never use them here. OK
+- Gmail (game mailbox, sends reports, reads X codes): gmail_teng-teston. OK 2026-11-29
+- YouTube channel UCdA6msDaRQkqxuHLCWwUXnQ: youtube_crone-longly. OK 2026-11-29
+- Search Console sc-domain:eggbreakeradventure.com: google_search_console_aporia-lamina (shared login, owner-approved, read the game property only). OK
+- Bing https://eggbreakeradventure.com/: bing_webmaster_tools_ondy-scrank (same rule). OK
+- Google Ads customer 2415992841: googleads_tuik-ricrac (same rule; other customers are not the game's). Read-only. OK
 - Play reviews/replies/vitals: workflow play-console.yml (secret PLAY_SERVICE_ACCOUNT_JSON). OK
-- Play listing rating/installs: Composio GETANYAPI_PLAYSTORE_APP (paid per call, cap $0.02). OK
-- X @EggSmashAdv: Composio browser_use profile (free offer), codes via Composio gmail "eggsmash-mail". OK
+- Play listing rating/installs: free curl of the public Play page (no paid scraper). OK
+- X @EggSmashAdv: no working route (Composio browser_use gone). PAUSED
 - Umami: share URL https://cloud.umami.is/share/IdKTt1MwfKtK4y0W (public, read-only). Run `UMAMI_SHARE_URL=<it> node tools/umami-funnel.js --days 7`. OK
-- Google Ads: Composio googleads, customer 2415992841 only (others on the login are not the game's). Read-only. OK
 - GlitchTip: no token. NOT STARTED
 - Remote Control to owner's Mac: refuses all folders, cause unknown. DEAD END, don't retry
 
@@ -45,8 +52,8 @@ ask the owner to paste it into the task's Edit dialog.
 - Umami 7d to 2026-11-27: 54 visitors, 92 visits, avg 219 s. game-started was 0 until v3.12.10 (duplicate track() bug, fixed); first-smash counted per page load until v3.12.10. First clean funnel week ends 2026-12-04: compare game-started -> first-smash -> first-break by visitors.
 
 ## Backlog (top = next)
-00. 2026-11-29: the old Claude account was cleaned up (its game scheduled tasks, its game Composio connections and its memory notes deleted). NOTHING runs on a schedule until the new Claude account recreates the tasks from agents/routine-*.txt.
+00. 2026-11-29 MIGRATION (new account, in progress): done = repo, Gmail, YouTube, GSC/Bing/Ads verified; Monday + Thursday tasks being recreated as Desktop tasks (see table). Next: run each once and confirm its e-mail, then X route (backlog 0). Old account already cleaned up.
 0. X PAUSED 2026-11-29: Composio's free hosted browser (browser_use instant account) is gone; the X task skips quietly and still does the YouTube check. Owner decides: X's own post scheduler via a Claude Desktop batch prompt (free, no engagement) vs paid Browser Use (~$1 free then pay-as-you-go) vs leave paused.
 1. Week of 2026-12-04: check Ads installs/day and cost per install at Target CPA 1 ILS; if it barely serves, suggest 1.5-2 ILS.
-2. YouTube Shorts: 3 scheduled via Studio (agents/yt-queue.md), last one 2026-12-06. Next batch prompt due in the Thursday e-mail of 2026-12-03. No Composio YouTube (other business). TikTok skipped by owner.
+2. YouTube Shorts: 3 scheduled via Studio (agents/yt-queue.md), last one 2026-12-06. The Thursday task uploads/schedules the next 3 itself through Composio youtube_crone-longly (first try 2026-12-03; falls back to a Desktop prompt in the mail). TikTok skipped by owner.
 3. Guide page indexing: game root now links to it (v3.12.12 settings links). Re-inspect in Search Console from 2026-12-10; if still not indexed, split the guide into topic pages.

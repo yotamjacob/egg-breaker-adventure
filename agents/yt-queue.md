@@ -1,12 +1,10 @@
 # YouTube Shorts: @EggSmashAdventures (channel id UCdA6msDaRQkqxuHLCWwUXnQ)
 
-No API: Composio's YouTube connection belongs to the owner's other business and must not be
-touched. Shorts are uploaded and SCHEDULED in YouTube Studio by the owner's Claude Desktop
-session from a one-paste prompt (one batch of 3, about every 2 weeks), using clips from
-tools/capture-clips.js. The X posting task checks each scheduled Short after its time with the
-public oEmbed endpoint (https://www.youtube.com/oembed?url=<url>&format=json -> 200 = public),
-marks it live and e-mails the owner. When 1 or fewer remain scheduled, the Thursday pass
-records fresh clips if the game changed and writes the next batch prompt into its e-mail.
+Since 2026-11-29 the game channel is connected in Composio (account youtube_crone-longly, game-only).
+The Thursday task marks passed Shorts live via the public oEmbed endpoint
+(https://www.youtube.com/oembed?url=<url>&format=json -> 200 = public) and, when 1 or fewer remain
+scheduled, uploads and schedules the next 3 itself (clips from tools/capture-clips.js), falling
+back to a Claude Desktop prompt for YouTube Studio if the API route fails.
 Schedule: Sun + Wed 17:00 Asia/Jerusalem. Same description/tags/category on every Short.
 
 | Clip | Title | Scheduled (Israel) | URL | Status |

@@ -1,4 +1,7 @@
 # Learnings (one line each, newest first; prune lines that stop being true)
+- 2026-11-29 New account: cloud routines cannot reach connect.composio.dev (env blocks it), so PM tasks are Claude Desktop scheduled tasks on the Mac (Mac clock America/Guatemala, crons in Mac time). They run only while the app is open; a missed run fires on next launch.
+- 2026-11-29 On the owner's Mac the active gh login and ssh key are his WORK account. Use .git/askpass.sh + GH_TOKEN from `gh auth token --user yotamjacob`; remote is https://yotamjacob@github.com/...
+- 2026-11-29 Composio Gmail/YouTube sign-in can stall in "initiated"; remove only that pending account and issue a fresh link.
 - 2026-11-29 Composio's free browser_use "instant account" disappeared without notice (no connection on the 2026-11-29 run). Free offers can vanish; anything built on one needs a fallback.
 - 2026-11-27 Composio's dashboard has no "set as default" for toolkit accounts (only Reconnect/Disconnect), so a game account can never safely share a toolkit with the other business. YouTube for the game needs a separate Composio account or stays on hold.
 - 2026-11-27 The Composio workspace is shared with the owner's other business (top priority). Adding a second account to a toolkit makes the NEW one the default and can redirect their flows. Never add accounts to toolkits they use (youtube, facebook, instagram, metaads, google_analytics, zoho_mail); the game-only toolkits are gmail (eggsmash-mail), googleads, browser_use.
