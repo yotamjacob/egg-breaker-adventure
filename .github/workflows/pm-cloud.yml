@@ -1,0 +1,143 @@
+name: PM cloud
+
+# The Egg Smash PM runs here, in the cloud, instead of on the owner's Mac.
+# Each task is Claude Code (signed in with the owner's Claude subscription token,
+# no API bill) following a prompt file from agents/, with the Composio MCP for
+# Search Console / Bing / Ads / Gmail and the repo's own GITHUB_TOKEN for git + gh.
+#
+#   monday    Mon 07:41 Israel  agents/routine-monday.txt   health, analytics, review replies, report mail
+#   thursday  Thu 08:23 Israel  agents/routine-thursday.txt SEO fix, X drafts, clips, report mail
+#   xpost     Tue+Fri 16:00     agents/routine-x-cloud.txt  one X post (tools/x-post.js, X_COOKIES)
+#   youtube   Sun+Wed 17:00     agents/routine-youtube.txt  one Short via Studio (tools/yt-upload.js, YT_COOKIES)
+#
+# Times are UTC below for Israel WINTER time (UTC+2). When Israel moves to summer
+# time (2027-03-26) subtract one hour from every slot.
+# GitHub drops some scheduled firings, so each task has backup slots; the guard
+# lets only the first one per Israel day do the work (agents/cloud-runs.log).
+on:
+  schedule:
+    - cron: '41 5 * * 1'     # monday
+    - cron: '17 6 * * 1'     # monday backup
+    - cron: '53 6 * * 1'     # monday backup
+    - cron: '23 6 * * 4'     # thursday
+    - cron: '59 6 * * 4'     # thursday backup
+    - cron: '37 7 * * 4'     # thursday backup
+    - cron: '1 14 * * 2,5'   # xpost
+    - cron: '31 14 * * 2,5'  # xpost backup
+    - cron: '7 15 * * 2,5'   # xpost backup
+    - cron: '2 15 * * 0,3'   # youtube
+    - cron: '32 15 * * 0,3'  # youtube backup
+    - cron: '8 16 * * 0,3'   # youtube backup
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'Which PM task to run now'
+        type: choice
+        options: [monday, thursday, xpost, youtube]
+      force:
+        description: 'Run even if this task already ran today'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write    # commit queue/state files
+  actions: write     # dispatch play-console.yml, read run logs
+
+concurrency:
+  group: pm-cloud
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Pick the task
+        id: pick
+        env:
+          SCHED: ${{ github.event.schedule }}
+          INPUT: ${{ inputs.task }}
+        run: |
+          case "$SCHED" in
+            *'* * 1') T=monday ;;
+            *'* * 4') T=thursday ;;
+            *'* * 2,5') T=xpost ;;
+            *'* * 0,3') T=youtube ;;
+            *) T="$INPUT" ;;
+          esac
+          echo "task=$T" >> "$GITHUB_OUTPUT"
+          echo "day=$(TZ=Asia/Jerusalem date +%F)" >> "$GITHUB_OUTPUT"
+          echo "Task: $T"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Guard (once per task per Israel day)
+        id: guard
+        run: |
+          if [ "${{ inputs.force }}" != "true" ] && grep -q "^${{ steps.pick.outputs.day }} ${{ steps.pick.outputs.task }} ok" agents/cloud-runs.log 2>/dev/null; then
+            echo "already ran today"; echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.go == 'true'
+        with:
+          node-version: 22
+
+      - name: Install
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm install -g @anthropic-ai/claude-code
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          git config user.name "Egg Smash PM (cloud)"
+          git config user.email "yotameggbreaker@gmail.com"
+
+      - name: Composio MCP config
+        if: steps.guard.outputs.go == 'true'
+        env:
+          COMPOSIO_KEY: ${{ secrets.COMPOSIO_CONSUMER_KEY }}
+        run: |
+          node -e 'require("fs").writeFileSync(process.env.RUNNER_TEMP + "/mcp.json", JSON.stringify({ mcpServers: { composio: { type: "http", url: "https://connect.composio.dev/mcp", headers: { "x-consumer-api-key": process.env.COMPOSIO_KEY } } } }))'
+
+      - name: Claude runs the task
+        if: steps.guard.outputs.go == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          X_COOKIES: ${{ secrets.X_COOKIES }}
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          PM_TASK: ${{ steps.pick.outputs.task }}
+        run: |
+          case "$PM_TASK" in
+            monday) F=agents/routine-monday.txt; M=claude-opus-5-5 ;;
+            thursday) F=agents/routine-thursday.txt; M=claude-opus-5-5 ;;
+            xpost) F=agents/routine-x-cloud.txt; M=claude-sonnet-5-5 ;;
+            youtube) F=agents/routine-youtube.txt; M=claude-sonnet-5-5 ;;
+            *) echo "unknown task $PM_TASK"; exit 1 ;;
+          esac
+          claude -p "You are running in GitHub Actions (GITHUB_ACTIONS=true) in a checkout of yotamjacob/egg-breaker-adventure on main. Read $F and follow it exactly, end to end. Git push and gh already work here (GH_TOKEN is set; skip any GIT_ASKPASS / gh auth token setup lines). Secrets are in the environment; never print them. Finish with a one-paragraph summary." \
+            --mcp-config "$RUNNER_TEMP/mcp.json" --model "$M" --dangerously-skip-permissions --output-format text | tee "$RUNNER_TEMP/claude.txt"
+
+      - name: Record the run
+        if: steps.guard.outputs.go == 'true' && success()
+        run: |
+          git pull -q --rebase origin main || true
+          echo "${{ steps.pick.outputs.day }} ${{ steps.pick.outputs.task }} ok $(date -u +%H:%MZ) ${{ github.run_id }}" >> agents/cloud-runs.log
+          git add agents/cloud-runs.log
+          git commit -q -m "pm-cloud: ${{ steps.pick.outputs.task }} ${{ steps.pick.outputs.day }} [skip ci]"
+          git push -q origin HEAD:main
+
+      - name: Keep screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pm-cloud-failure
+          path: |
+            xpost-error.png
+            yt-error.png
+          if-no-files-found: ignore

@@ -14,16 +14,21 @@ owner's Mac (Claude Desktop); there are no server-side memory notes any more: th
 - Free only. No paid APIs (X API rejected 2026-11-27).
 - Log progress, decisions and ideas in this file and LEARNINGS.md as you go, so a fresh session can resume (owner, 2026-11-29).
 
-## Scheduled tasks (Claude Desktop scheduled tasks on the owner's Mac; run only while the app is open)
-Cloud routines are not an option: the account's cloud environment blocks connect.composio.dev.
-The Mac clock is America/Guatemala (UTC-6); crons are Mac time. Israel DST (2027-03-26) shifts them 1 h earlier.
-| Task id | When (Israel) | Cron (Mac) | Prompt file |
-|---|---|---|---|
-| egg-smash-monday | Mon 07:41 | 41 23 * * 0 | agents/routine-monday.txt |
-| egg-smash-thursday | Thu 08:23 | 23 0 * * 4 | agents/routine-thursday.txt |
-| egg-smash-x-post | Tue + Fri 16:00 | 0 8 * * 2,5 | agents/routine-x-local.txt |
-agents/routine-x-cloud.txt is the old cloud (Composio browser) version, reference only.
-The task's stored prompt just says "follow agents/routine-<day>.txt", so edit the .txt file, not the task.
+## Scheduled tasks: GitHub Actions workflow pm-cloud.yml (cloud, no Mac needed; since 2026-11-29)
+Claude Code runs each task in Actions with the owner's subscription token (secret CLAUDE_CODE_OAUTH_TOKEN), the
+Composio MCP (secret COMPOSIO_CONSUMER_KEY) and the repo GITHUB_TOKEN. Mintly-style browser posting for X and
+YouTube Studio with saved logins (secrets X_COOKIES, YT_COOKIES from `node tools/save-login.js x|youtube` on the Mac).
+| Task | When (Israel) | Prompt |
+|---|---|---|
+| monday | Mon 07:41 | agents/routine-monday.txt |
+| thursday | Thu 08:23 | agents/routine-thursday.txt |
+| xpost | Tue + Fri 16:00 | agents/routine-x-cloud.txt (tools/x-post.js) |
+| youtube | Sun + Wed 17:00 | agents/routine-youtube.txt (tools/yt-upload.js) |
+Backup cron slots + a once-a-day guard (agents/cloud-runs.log). Crons are UTC for Israel winter; shift -1 h on 2027-03-26.
+Manual run: Actions > PM cloud > Run workflow (task, force). Claude-cloud routines on claude.ai can't be used (network
+blocks YouTube Studio, Composio, the site; can't push to this repo; see LEARNINGS).
+Mac Desktop tasks egg-smash-monday, egg-smash-thursday, egg-smash-x-post (agents/routine-x-local.txt) are the FALLBACK; disable them once
+pm-cloud has run each task once successfully.
 
 ## Access map (Composio: always pass the account id; game properties only)
 - GitHub: personal account only. GIT_ASKPASS=.git/askpass.sh (untracked; prints `gh auth token --user yotamjacob`), GH_TOKEN="$(gh auth token --user yotamjacob)". The active gh login and ssh key are the owner's WORK account: never use them here. OK
@@ -34,7 +39,7 @@ The task's stored prompt just says "follow agents/routine-<day>.txt", so edit th
 - Google Ads customer 2415992841: googleads_tuik-ricrac (same rule; other customers are not the game's). Read-only. OK
 - Play reviews/replies/vitals: workflow play-console.yml (secret PLAY_SERVICE_ACCOUNT_JSON). OK
 - Play listing rating/installs: free curl of the public Play page (no paid scraper). OK
-- X @EggSmashAdv: Claude in Chrome on the Mac, Chrome profile "Egg Smash" logged in by the owner (2026-11-29). Posting only; engagement off. OK
+- X @EggSmashAdv: cloud via tools/x-post.js + X_COOKIES (Mintly pattern; Mintly got 2 locks in 4 days, so 2 posts/week, no engagement, stop at first warning). Mac/Chrome route is fallback.
 - Umami: share URL https://cloud.umami.is/share/IdKTt1MwfKtK4y0W (public, read-only). Run `UMAMI_SHARE_URL=<it> node tools/umami-funnel.js --days 7`. OK
 - GlitchTip: no token. NOT STARTED
 - Remote Control to owner's Mac: refuses all folders, cause unknown. DEAD END, don't retry

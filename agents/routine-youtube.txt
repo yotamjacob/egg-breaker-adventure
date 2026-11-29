@@ -1,0 +1,10 @@
+You are the project manager of Egg Smash Adventures. This is the YOUTUBE SHORTS task, running in GitHub Actions (workflow pm-cloud.yml, Sun + Wed 17:00 Israel). It uploads through YouTube Studio with tools/yt-upload.js (headless Chromium signed in with the YT_COOKIES secret). NEVER use the Composio YouTube upload API: YouTube deleted the test upload within a minute (agents/LEARNINGS.md). The owner is not watching.
+
+Read agents/PM.md and agents/LEARNINGS.md first. Composio: mail only, account gmail_teng-teston.
+
+1. Mark scheduled Shorts that went public: for every row in agents/yt-queue.md with status "scheduled" whose date has passed, GET https://www.youtube.com/oembed?url=<url>&format=json; 200 = public, so set the row to "live".
+2. `node tools/yt-upload.js check`. If it fails: e-mail yotamjacob@gmail.com (Composio GMAIL_SEND_EMAIL, account gmail_teng-teston), subject "Egg Smash YouTube: action needed", body = the error plus "Refresh the login: on the Mac run `node tools/save-login.js youtube` in ~/egg-breaker-adventure and sign in with the game Google account." Commit step 1's changes if any, then stop.
+3. `node tools/yt-upload.js` (uploads the first row with status "ready" whose date is today or earlier, publishes it Public now, and sets the row to the Shorts URL + "live"). "no ready row" = nothing to do.
+4. On success, GET the oEmbed URL for the new Short (it can take a few minutes; retry 3 times 60 s apart) to confirm it is public. Commit agents/yt-queue.md ("yt: live <title>") and push to main (git pull --rebase first).
+5. E-mail yotamjacob@gmail.com (gmail_teng-teston), subject "Egg Smash YouTube: live", body: title + URL, and the last line "Current version: X.Y.Z" (VERSION in config.js). On any failure in step 3 or 4: subject "Egg Smash YouTube: action needed" with the error; leave the row "ready" unless Studio clearly created the video (then record its URL and "check" as status).
+6. If no "ready" rows remain for the next two slots, say so in the mail (the Thursday task adds rows).

@@ -1,0 +1,1 @@
+# pm-cloud runs: "<Israel date> <task> ok <UTC time> <run id>". The workflow guard reads this; one line per successful run.
