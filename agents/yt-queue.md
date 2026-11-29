@@ -9,7 +9,9 @@ Schedule: Sun + Wed 17:00 Asia/Jerusalem. Same description/tags/category on ever
 category 20 (Gaming), tags [egg smash, egg breaker, idle game, casual game, pixel art, indie game, mobile game],
 description = the one on vHPOUhphMuM (read it with GET videos?part=snippet). Not made for kids.
 
-API recipe (worked 2026-11-29 for nrfRCbyiYgw):
+API recipe: DO NOT USE. Tested 2026-11-29: the upload and the publishAt both returned success, then YouTube
+DELETED the video (nrfRCbyiYgw, "Deleted video" in the uploads list) within a minute, no e-mail notice. Cause unknown
+(likely Composio's shared API project). Upload through YouTube Studio in Chrome instead. Kept for reference:
 1. COMPOSIO_REMOTE_WORKBENCH: download https://www.eggbreakeradventure.com/clips/<clip>.mp4 (it must be deployed
    first), `upload_local_file(path)` -> s3key, then run_composio_tool('YOUTUBE_UPLOAD_VIDEO', {title, description,
    tags, categoryId:'20', privacyStatus:'private', videoFilePath:{name, mimetype:'video/mp4', s3key}},
@@ -24,4 +26,3 @@ API recipe (worked 2026-11-29 for nrfRCbyiYgw):
 | clips/smash.mp4 | Tap egg. Egg breaks. Stuff falls out. 🥚🔨 | 2026-11-29 17:00 | https://youtube.com/shorts/vHPOUhphMuM | live |
 | clips/combo.mp4 | When the multipliers line up 😮 x2, x3, CAUGHT! | 2026-12-02 17:00 | https://youtube.com/shorts/g9Jao2ICPe4 | scheduled |
 | clips/theegg.mp4 | A swarm of flying monkeys vs one golden egg 🐒🥚 | 2026-12-06 17:00 | https://youtube.com/shorts/XXS_GY7JpS0 | scheduled |
-| clips/hype.mp4 | 6 monkeys, 6 worlds, 1 egg that refuses to break 🥚🔨🐒 | 2026-12-09 17:00 | https://youtube.com/shorts/nrfRCbyiYgw | scheduled |
