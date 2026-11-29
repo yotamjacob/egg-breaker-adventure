@@ -45,6 +45,7 @@ ask the owner to paste it into the task's Edit dialog.
 - Umami 7d to 2026-11-27: 54 visitors, 92 visits, avg 219 s. game-started was 0 until v3.12.10 (duplicate track() bug, fixed); first-smash counted per page load until v3.12.10. First clean funnel week ends 2026-12-04: compare game-started -> first-smash -> first-break by visitors.
 
 ## Backlog (top = next)
+0. X PAUSED 2026-11-29: Composio's free hosted browser (browser_use instant account) is gone; the X task skips quietly and still does the YouTube check. Owner decides: X's own post scheduler via a Claude Desktop batch prompt (free, no engagement) vs paid Browser Use (~$1 free then pay-as-you-go) vs leave paused.
 1. Week of 2026-12-04: check Ads installs/day and cost per install at Target CPA 1 ILS; if it barely serves, suggest 1.5-2 ILS.
 2. YouTube Shorts: 3 scheduled via Studio (agents/yt-queue.md), last one 2026-12-06. Next batch prompt due in the Thursday e-mail of 2026-12-03. No Composio YouTube (other business). TikTok skipped by owner.
 3. Guide page indexing: game root now links to it (v3.12.12 settings links). Re-inspect in Search Console from 2026-12-10; if still not indexed, split the guide into topic pages.
