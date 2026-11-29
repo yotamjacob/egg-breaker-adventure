@@ -5,10 +5,23 @@ The Thursday task marks passed Shorts live via the public oEmbed endpoint
 (https://www.youtube.com/oembed?url=<url>&format=json -> 200 = public) and, when 1 or fewer remain
 scheduled, uploads and schedules the next 3 itself (clips from tools/capture-clips.js), falling
 back to a Claude Desktop prompt for YouTube Studio if the API route fails.
-Schedule: Sun + Wed 17:00 Asia/Jerusalem. Same description/tags/category on every Short.
+Schedule: Sun + Wed 17:00 Asia/Jerusalem. Same description/tags/category on every Short:
+category 20 (Gaming), tags [egg smash, egg breaker, idle game, casual game, pixel art, indie game, mobile game],
+description = the one on vHPOUhphMuM (read it with GET videos?part=snippet). Not made for kids.
+
+API recipe (worked 2026-11-29 for nrfRCbyiYgw):
+1. COMPOSIO_REMOTE_WORKBENCH: download https://www.eggbreakeradventure.com/clips/<clip>.mp4 (it must be deployed
+   first), `upload_local_file(path)` -> s3key, then run_composio_tool('YOUTUBE_UPLOAD_VIDEO', {title, description,
+   tags, categoryId:'20', privacyStatus:'private', videoFilePath:{name, mimetype:'video/mp4', s3key}},
+   account='youtube_crone-longly'). A plain path string is rejected.
+2. COMPOSIO_PROXY_EXECUTE youtube PUT https://www.googleapis.com/youtube/v3/videos?part=status with body
+   {id, status:{privacyStatus:'private', publishAt:'<slot in UTC, 15:00Z in Israel winter>', selfDeclaredMadeForKids:false,
+   embeddable:true, license:'youtube', publicStatsViewable:true}} (the upload tool has no publishAt field).
+3. GET videos?part=status,contentDetails&id=<id> until uploadStatus is "processed"; record the row here.
 
 | Clip | Title | Scheduled (Israel) | URL | Status |
 |---|---|---|---|---|
-| clips/smash.mp4 | Tap egg. Egg breaks. Stuff falls out. 🥚🔨 | 2026-11-29 17:00 | https://youtube.com/shorts/vHPOUhphMuM | scheduled |
+| clips/smash.mp4 | Tap egg. Egg breaks. Stuff falls out. 🥚🔨 | 2026-11-29 17:00 | https://youtube.com/shorts/vHPOUhphMuM | live |
 | clips/combo.mp4 | When the multipliers line up 😮 x2, x3, CAUGHT! | 2026-12-02 17:00 | https://youtube.com/shorts/g9Jao2ICPe4 | scheduled |
 | clips/theegg.mp4 | A swarm of flying monkeys vs one golden egg 🐒🥚 | 2026-12-06 17:00 | https://youtube.com/shorts/XXS_GY7JpS0 | scheduled |
+| clips/hype.mp4 | 6 monkeys, 6 worlds, 1 egg that refuses to break 🥚🔨🐒 | 2026-12-09 17:00 | https://youtube.com/shorts/nrfRCbyiYgw | scheduled |
