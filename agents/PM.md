@@ -21,7 +21,8 @@ The Mac clock is America/Guatemala (UTC-6); crons are Mac time. Israel DST (2027
 |---|---|---|---|
 | egg-smash-monday | Mon 07:41 | 41 23 * * 0 | agents/routine-monday.txt |
 | egg-smash-thursday | Thu 08:23 | 23 0 * * 4 | agents/routine-thursday.txt |
-X posting task: not recreated (X paused). agents/routine-x-cloud.txt is the old cloud version, reference only.
+| egg-smash-x-post | Tue + Fri 16:00 | 0 8 * * 2,5 | agents/routine-x-local.txt |
+agents/routine-x-cloud.txt is the old cloud (Composio browser) version, reference only.
 The task's stored prompt just says "follow agents/routine-<day>.txt", so edit the .txt file, not the task.
 
 ## Access map (Composio: always pass the account id; game properties only)
@@ -33,7 +34,7 @@ The task's stored prompt just says "follow agents/routine-<day>.txt", so edit th
 - Google Ads customer 2415992841: googleads_tuik-ricrac (same rule; other customers are not the game's). Read-only. OK
 - Play reviews/replies/vitals: workflow play-console.yml (secret PLAY_SERVICE_ACCOUNT_JSON). OK
 - Play listing rating/installs: free curl of the public Play page (no paid scraper). OK
-- X @EggSmashAdv: no working route (Composio browser_use gone). PAUSED
+- X @EggSmashAdv: Claude in Chrome on the Mac, Chrome profile "Egg Smash" logged in by the owner (2026-11-29). Posting only; engagement off. OK
 - Umami: share URL https://cloud.umami.is/share/IdKTt1MwfKtK4y0W (public, read-only). Run `UMAMI_SHARE_URL=<it> node tools/umami-funnel.js --days 7`. OK
 - GlitchTip: no token. NOT STARTED
 - Remote Control to owner's Mac: refuses all folders, cause unknown. DEAD END, don't retry
@@ -53,7 +54,7 @@ The task's stored prompt just says "follow agents/routine-<day>.txt", so edit th
 
 ## Backlog (top = next)
 00. 2026-11-29 MIGRATION (new account, in progress): done = repo, Gmail, YouTube, GSC/Bing/Ads verified; Monday + Thursday tasks being recreated as Desktop tasks (see table). Next: run each once and confirm its e-mail, then X route (backlog 0). Old account already cleaned up.
-0. X PAUSED 2026-11-29: Composio's free hosted browser (browser_use instant account) is gone; the X task skips quietly and still does the YouTube check. Owner decides: X's own post scheduler via a Claude Desktop batch prompt (free, no engagement) vs paid Browser Use (~$1 free then pay-as-you-go) vs leave paused.
+0. X RESUMED 2026-11-29 via Claude in Chrome (egg-smash-x-post, Tue+Fri 16:00, first run 2026-12-01). POSTING ONLY: automated follows/likes are off (X automation rules, 3-day-old account); propose engagement to the owner after ~4 weeks of clean posting. X scheduler had 0 scheduled posts on 2026-11-29, so the 4 queued drafts are unposted. Thursday task queues 2/week.
 1. Week of 2026-12-04: check Ads installs/day and cost per install at Target CPA 1 ILS; if it barely serves, suggest 1.5-2 ILS.
 2. YouTube Shorts: 3 scheduled via Studio (agents/yt-queue.md), last one 2026-12-06. The Thursday task uploads/schedules the next 3 itself through Composio youtube_crone-longly (first try 2026-12-03; falls back to a Desktop prompt in the mail). TikTok skipped by owner.
 3. Guide page indexing: game root now links to it (v3.12.12 settings links). Re-inspect in Search Console from 2026-12-10; if still not indexed, split the guide into topic pages.

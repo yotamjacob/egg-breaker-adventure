@@ -1,9 +1,8 @@
 # X post queue for @EggSmashAdv
 
-Written by the cloud Thursday pass (drafts). Since 2026-11-29 posting is done in batches: the
-Thursday e-mail carries a Claude Desktop prompt that schedules the next 4 queued entries in X's own
-scheduler (Tue/Fri 16:00 Israel); after the owner pastes back the report, entries are set to
-`status: scheduled` with date and URL. Never edit a posted entry.
+Drafted by the Thursday task. Since 2026-11-29 the Desktop task egg-smash-x-post (agents/routine-x-local.txt)
+posts the OLDEST `status: queued` entry every Tue and Fri 16:00 Israel through Claude in Chrome, then sets it
+to `status: posted` with date and URL. Never edit a posted entry.
 Media: `media:` is a path served by the site: shots/*.png images or clips/*.mp4 videos
 (made by tools/capture-clips.js: smash, combo, theegg).
 Strategy and format mix: agents/x-strategy.md. Cadence lives here: the Thursday pass queues 2 drafts a week in weeks 1-2, 3 in week 3, 4 in
