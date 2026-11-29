@@ -25,9 +25,9 @@ YouTube Studio with saved logins (secrets X_COOKIES, YT_COOKIES from `node tools
 | xpost | Tue + Fri 16:00 | agents/routine-x-cloud.txt (tools/x-post.js) |
 | youtube | Sun + Wed 17:00 | agents/routine-youtube.txt (tools/yt-upload.js) |
 Backup cron slots + a once-a-day guard (agents/cloud-runs.log). Crons are UTC for Israel winter; shift -1 h on 2027-03-26.
-Manual run: Actions > PM cloud > Run workflow (task, force). Claude-cloud routines on claude.ai can't be used (network
+Manual run: Actions > PM cloud > Run workflow (task, force). Task `check` posts nothing: X + YouTube logins and Claude/Composio (all OK 2026-11-29 18:55 UTC). First real runs: monday 2026-11-30, xpost 2026-12-01 (hype clip), thursday 2026-12-03, youtube 2026-12-09 (hype Short). Claude-cloud routines on claude.ai can't be used (network
 blocks YouTube Studio, Composio, the site; can't push to this repo; see LEARNINGS).
-Mac Desktop tasks egg-smash-monday, egg-smash-thursday, egg-smash-x-post (agents/routine-x-local.txt) are the FALLBACK; disable them once
+Mac Desktop tasks egg-smash-monday, egg-smash-thursday, egg-smash-x-post: DISABLED 2026-11-29 (fallback only; re-enable in Claude Desktop > Scheduled if the cloud breaks).
 pm-cloud has run each task once successfully.
 
 ## Access map (Composio: always pass the account id; game properties only)
@@ -58,7 +58,7 @@ pm-cloud has run each task once successfully.
 - Umami 7d to 2026-11-27: 54 visitors, 92 visits, avg 219 s. game-started was 0 until v3.12.10 (duplicate track() bug, fixed); first-smash counted per page load until v3.12.10. First clean funnel week ends 2026-12-04: compare game-started -> first-smash -> first-break by visitors.
 
 ## Backlog (top = next)
-00. 2026-11-29 MIGRATION (new account, in progress): done = repo, Gmail, YouTube, GSC/Bing/Ads verified; Monday + Thursday tasks being recreated as Desktop tasks (see table). Next: run each once and confirm its e-mail, then X route (backlog 0). Old account already cleaned up.
+00. 2026-11-29 MIGRATION DONE: PM runs in GitHub Actions (pm-cloud.yml), secrets set by owner, check task green. Watch the first real run of each task (dates in the Scheduled tasks section) and fix anything it trips on.
 0. X RESUMED 2026-11-29 via Claude in Chrome (egg-smash-x-post, Tue+Fri 16:00, first run 2026-12-01). POSTING ONLY: automated follows/likes are off (X automation rules, 3-day-old account); propose engagement to the owner after ~4 weeks of clean posting. X scheduler had 0 scheduled posts on 2026-11-29, so the 4 queued drafts are unposted. Thursday task queues 2/week.
 1. Week of 2026-12-04: check Ads installs/day and cost per install at Target CPA 1 ILS; if it barely serves, suggest 1.5-2 ILS.
 2. YouTube Shorts: Composio API upload FAILED 2026-11-29 (YouTube deleted the test upload within a minute; see LEARNINGS). Next route: YouTube Studio through Claude in Chrome (owner to confirm the "Egg Smash" Chrome profile is signed into the game Google account). Scheduled: combo 12-02, theegg 12-06; smash live 11-29. Hype clip still to upload. TikTok skipped by owner.
