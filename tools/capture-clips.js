@@ -9,8 +9,9 @@
 //        node tools/capture-clips.js smash      # one clip by name
 //  Out:  clips/<name>.mp4  (served at https://www.eggbreakeradventure.com/clips/<name>.mp4,
 //        which is where the X posting task and the YouTube uploader fetch them)
-//  Needs: ffmpeg with libx264 on PATH; Chromium via playwright
-//        (CHROMIUM_PATH overrides the browser binary, e.g. /opt/pw-browsers/chromium).
+//  Needs: ffmpeg with libx264 on PATH; Playwright's headless Chromium
+//        (CHROMIUM_PATH overrides it, e.g. /opt/pw-browsers/chromium). Google
+//        Chrome's headless mode does not work: it records its own window size.
 //
 //  Analytics, error reporting, cloud save and ad pixels are blocked so a
 //  recording never counts as a visit.
@@ -39,6 +40,15 @@ function serve() {
     const f = path.join(ROOT, p);
     if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
     res.setHeader('Content-Type', TYPES[path.extname(f)] || 'text/html');
+    if (p === '/index.html') {
+      // Lay the page out at a 360px phone width but paint it on a 1080x1920
+      // screen (page zoom 3): Playwright's headless screencast ignores
+      // deviceScaleFactor, so this is how frames come out full resolution.
+      // Text autosizing off, or Chrome inflates the fonts at this zoom.
+      return res.end(fs.readFileSync(f, 'utf8')
+        .replace(/width=device-width[^"]*/, 'width=' + VIEW.width)
+        .replace('</head>', '<style>html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}</style></head>'));
+    }
     fs.createReadStream(f).pipe(res);
   }).listen(PORT);
 }
@@ -72,7 +82,8 @@ async function hideNoise(page) {
     if (!document.getElementById('clip-css')) {
       const st = document.createElement('style'); st.id = 'clip-css';
       // Milestone popups, the welcome card, banners: not what a clip should show.
-      st.textContent = '.overlay,#web-banner,.web-card,.referral-banner,.news-card,#news-card{display:none!important}';
+      st.textContent = '.overlay,#web-banner,.web-card,.referral-banner,.news-card,#news-card{display:none!important}' +
+        '#hammer-row{font-size:8.5px!important;letter-spacing:-.2px}';   // refill timer otherwise ellipsizes at 360px
       document.head.appendChild(st);
     }
     for (const id of ['overlay-welcome', 'overlay-confirm']) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
@@ -135,7 +146,7 @@ const SCENES = {
   } },
 };
 
-// Chrome's screencast at device pixels (1080x1920). Playwright's recordVideo
+// Chrome's screencast (1080x1920 thanks to the page zoom in serve()). Playwright's recordVideo
 // records at CSS size and pads to the requested size, which left the game in a
 // third of the frame.
 async function startCast(page) {
@@ -170,7 +181,7 @@ function encode(frames, startT, secs, out) {
 
 async function record(browser, name) {
   const scene = SCENES[name];
-  const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: SCALE, isMobile: true, hasTouch: true });
+  const ctx = await browser.newContext({ viewport: { width: VIEW.width * SCALE, height: VIEW.height * SCALE }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   await page.route(/umami|sentry|glitchtip|supabase|facebook|googletagmanager/, r => r.abort());
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'load' });

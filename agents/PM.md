@@ -41,7 +41,7 @@ The task's stored prompt just says "follow agents/routine-<day>.txt", so edit th
 
 ## Current state (2026-11-27)
 - Play DSA trader status declared 2026-11-27 (account level, public contact email = the game mailbox).
-- Live version 3.12.12. CI green.
+- Live version 3.12.13 (hype clip tool + clip, 2026-11-29). CI green.
 - Play: 1,000+ installs, no score shown yet, 5 reviews (all answered 2026-11-27).
 - Review prompt now asks at stages 2/6/12 (>=21 days apart). Ships to Android users via the web bundle, no build needed.
 - Search: ~37 impressions / 4 clicks per 28 days, almost all brand queries. Guide page "crawled, not indexed".
@@ -57,4 +57,5 @@ The task's stored prompt just says "follow agents/routine-<day>.txt", so edit th
 0. X RESUMED 2026-11-29 via Claude in Chrome (egg-smash-x-post, Tue+Fri 16:00, first run 2026-12-01). POSTING ONLY: automated follows/likes are off (X automation rules, 3-day-old account); propose engagement to the owner after ~4 weeks of clean posting. X scheduler had 0 scheduled posts on 2026-11-29, so the 4 queued drafts are unposted. Thursday task queues 2/week.
 1. Week of 2026-12-04: check Ads installs/day and cost per install at Target CPA 1 ILS; if it barely serves, suggest 1.5-2 ILS.
 2. YouTube Shorts: 3 scheduled via Studio (agents/yt-queue.md), last one 2026-12-06. The Thursday task uploads/schedules the next 3 itself through Composio youtube_crone-longly (first try 2026-12-03; falls back to a Desktop prompt in the mail). TikTok skipped by owner.
+2b. Hype clips APPROVED 2026-11-29: tools/hype-clip.js (rage, 6 worlds, album, The Egg; game SFX + Mr. Monkey theme; pixel captions; end card) -> clips/hype.mp4. Queued as X post 2026-11-29-03 (first in line, Dec 1). Mix: ~1 hype/week + casual; Thursday task renders fresh takes. Also use as a YouTube Short in the next batch.
 3. Guide page indexing: game root now links to it (v3.12.12 settings links). Re-inspect in Search Console from 2026-12-10; if still not indexed, split the guide into topic pages.

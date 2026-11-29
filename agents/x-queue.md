@@ -1,7 +1,7 @@
 # X post queue for @EggSmashAdv
 
 Drafted by the Thursday task. Since 2026-11-29 the Desktop task egg-smash-x-post (agents/routine-x-local.txt)
-posts the OLDEST `status: queued` entry every Tue and Fri 16:00 Israel through Claude in Chrome, then sets it
+posts the FIRST `status: queued` entry in file order every Tue and Fri 16:00 Israel through Claude in Chrome, then sets it
 to `status: posted` with date and URL. Never edit a posted entry.
 Media: `media:` is a path served by the site: shots/*.png images or clips/*.mp4 videos
 (made by tools/capture-clips.js: smash, combo, theegg).
@@ -30,6 +30,19 @@ text: |
   400 items. 59 stages. 6 monkeys with opinions about your hammer technique.
   The album does not fill itself, but the monkeys help a little.
 
+### 2026-11-29-03
+status: queued
+media: clips/hype.mp4
+text: |
+  Six monkeys. Six worlds. 400 prizes. One golden egg that refuses to break. 🥚🔨🐒
+  Free, no ads, right in your browser:
+  https://www.eggbreakeradventure.com/?utm_source=x&utm_medium=social&utm_campaign=hype1
+
+### 2026-11-29-02
+status: queued
+text: |
+  Question for egg smashers: do you save your multipliers for the rare eggs, or smash everything the second you get one? 🔨
+
 ### 2026-11-27-03
 status: queued
 media: clips/smash.mp4
@@ -43,8 +56,3 @@ media: clips/theegg.mp4
 text: |
   Somewhere in the game there's a golden egg that never breaks. You get a swarm of flying monkeys. Good luck. 🐒🥚
   #pixelart #indiegame
-
-### 2026-11-29-02
-status: queued
-text: |
-  Question for egg smashers: do you save your multipliers for the rare eggs, or smash everything the second you get one? 🔨
