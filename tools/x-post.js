@@ -146,8 +146,13 @@ async function main() {
     const { browser, page } = await openX();
     try {
       await page.goto('https://x.com/home', { waitUntil: 'domcontentloaded', timeout: 60000 });
-      await sleep(6000);
-      await assertLoggedIn(page);
+      await page.locator('[data-testid="AppTabBar_Profile_Link"], [data-testid="loginButton"], input[name="text"]').first().waitFor({ timeout: 30000 }).catch(() => {});
+      try { await assertLoggedIn(page); }
+      catch (e) {
+        await page.screenshot({ path: path.join(ROOT, 'xpost-error.png') }).catch(() => {});
+        const body = (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300);
+        throw new Error(e.message + ' | url ' + page.url() + ' | title ' + (await page.title().catch(() => '')) + ' | page: ' + body);
+      }
       out({ ok: true, signedInAs: HANDLE });
     } finally { await browser.close(); }
     return;
