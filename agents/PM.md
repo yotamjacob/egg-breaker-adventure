@@ -12,7 +12,7 @@ rules and architecture in CLAUDE.md. Memory notes (server-side) hold owner decis
 - Owner prefers step-by-step, one step per message, and ready-to-paste Claude Code desktop prompts for browser chores.
 - Free only. No paid APIs (X API rejected 2026-11-27).
 
-## Scheduled tasks (claude.ai, cloud, connectors Gmail + Composio, repo attached)
+## Scheduled tasks (NONE active since 2026-11-29; recreate in the new account from these prompts)
 | Task | When (Israel) | Prompt file |
 |---|---|---|
 | Monday health + analytics | Mon 07:41 | agents/routine-monday.txt |
@@ -45,7 +45,7 @@ ask the owner to paste it into the task's Edit dialog.
 - Umami 7d to 2026-11-27: 54 visitors, 92 visits, avg 219 s. game-started was 0 until v3.12.10 (duplicate track() bug, fixed); first-smash counted per page load until v3.12.10. First clean funnel week ends 2026-12-04: compare game-started -> first-smash -> first-break by visitors.
 
 ## Backlog (top = next)
-00. 2026-11-29: owner is moving the PM work to a NEW Claude account separate from the yoga business (handoff text given to him; not stored in this public repo). Until the new account takes over, the old scheduled tasks keep running; once the new ones run, the owner disables the old three.
+00. 2026-11-29: the old Claude account was cleaned up (its game scheduled tasks, its game Composio connections and its memory notes deleted). NOTHING runs on a schedule until the new Claude account recreates the tasks from agents/routine-*.txt.
 0. X PAUSED 2026-11-29: Composio's free hosted browser (browser_use instant account) is gone; the X task skips quietly and still does the YouTube check. Owner decides: X's own post scheduler via a Claude Desktop batch prompt (free, no engagement) vs paid Browser Use (~$1 free then pay-as-you-go) vs leave paused.
 1. Week of 2026-12-04: check Ads installs/day and cost per install at Target CPA 1 ILS; if it barely serves, suggest 1.5-2 ILS.
 2. YouTube Shorts: 3 scheduled via Studio (agents/yt-queue.md), last one 2026-12-06. Next batch prompt due in the Thursday e-mail of 2026-12-03. No Composio YouTube (other business). TikTok skipped by owner.
