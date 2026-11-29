@@ -5,3 +5,4 @@
 
 2026-11-29 | - (Sun, no post day) | - | 0 | 0 | 0 | ? | SKIPPED: Composio browser_use connection missing (no accounts), owner e-mailed "Egg Smash X: action needed"
 ## Reply drafts awaiting the owner's yes (thread URL | suggested reply)
+- 2026-11-29 posted 2026-11-27-02 (live test from the setup session, Claude in Chrome) https://x.com/EggSmashAdv/status/2127093522851618824

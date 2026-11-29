@@ -22,7 +22,9 @@ text: |
   https://www.eggbreakeradventure.com/?utm_source=x&utm_medium=social&utm_campaign=intro
 
 ### 2026-11-27-02
-status: queued
+status: posted
+posted: 2026-11-29
+url: https://x.com/EggSmashAdv/status/2127093522851618824
 media: shots/album.png
 text: |
   400 items. 59 stages. 6 monkeys with opinions about your hammer technique.

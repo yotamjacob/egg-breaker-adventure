@@ -1,4 +1,5 @@
 # Learnings (one line each, newest first; prune lines that stop being true)
+- 2026-11-29 After posting on X, the profile timeline can keep showing only older posts for minutes (counter updates first). Find the new post via https://x.com/search?q=from%3AEggSmashAdv&f=live.
 - 2026-11-29 New account: cloud routines cannot reach connect.composio.dev (env blocks it), so PM tasks are Claude Desktop scheduled tasks on the Mac (Mac clock America/Guatemala, crons in Mac time). They run only while the app is open; a missed run fires on next launch.
 - 2026-11-29 On the owner's Mac the active gh login and ssh key are his WORK account. Use .git/askpass.sh + GH_TOKEN from `gh auth token --user yotamjacob`; remote is https://yotamjacob@github.com/...
 - 2026-11-29 Composio Gmail/YouTube sign-in can stall in "initiated"; remove only that pending account and issue a fresh link.
