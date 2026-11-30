@@ -12,10 +12,10 @@ name: PM cloud
 #
 # WHO STARTS IT: GitHub's own cron is NOT reliable in this repo. In Nov 2026 every
 # scheduled run here (smoke tests, weekly digest, this file) fired 8-12 hours late
-# or not at all. So the real clock is an external free cron (cron-job.org, Israel
-# time zone, so daylight saving needs no change) that calls workflow_dispatch with
-# task=auto at minute 2 of every hour from 07 to 21 Israel. The GitHub crons below
-# are only a backup.
+# or not at all. So the real clock is pm-clock.yml: a self-renewing run that
+# dispatches this workflow with task=auto at minute 2 of every hour in which a task
+# can be due (Israel time, so daylight saving needs no change). The GitHub crons
+# below are only a backup.
 #
 # task=auto picks the first task that is due now (Israel day + hour, see "Pick")
 # and not yet tried today, so a late or missed ping is caught up on the next one.
