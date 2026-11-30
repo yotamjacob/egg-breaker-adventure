@@ -20,15 +20,15 @@ Composio MCP (secret COMPOSIO_CONSUMER_KEY) and the repo GITHUB_TOKEN. Mintly-st
 YouTube Studio with saved logins (secrets X_COOKIES, YT_COOKIES from `node tools/save-login.js x|youtube` on the Mac).
 | Task | When (Israel) | Prompt |
 |---|---|---|
-| monday | Mon 07:41 | agents/routine-monday.txt |
-| thursday | Thu 08:23 | agents/routine-thursday.txt |
-| xpost | Tue + Fri 16:00 | agents/routine-x-cloud.txt (tools/x-post.js) |
-| youtube | Sun + Wed 17:00 | agents/routine-youtube.txt (tools/yt-upload.js) |
-Backup cron slots + a once-a-day guard (agents/cloud-runs.log). Crons are UTC for Israel winter; shift -1 h on 2027-03-26.
+| monday | Mon from 07:02 | agents/routine-monday.txt |
+| thursday | Thu from 08:02 | agents/routine-thursday.txt |
+| xpost | Tue + Fri 16:02-22:59 | agents/routine-x-cloud.txt (tools/x-post.js) |
+| youtube | Sun + Wed 17:02-22:59 | agents/routine-youtube.txt (tools/yt-upload.js) |
+CLOCK (2026-11-30): GitHub cron here runs 8-12 h late or not at all, so the real trigger is cron-job.org (owner's free account, Israel time zone, no DST edits) POSTing workflow_dispatch task=auto at :02 every hour 07-21. task=auto runs the first due task not yet tried today; each task is tried once per Israel day (cloud-runs.log gets ok|fail). GitHub crons (5 a day, task=auto) stay as a backup. If cron-job.org stops, its PAT (fine-grained, Actions r/w on this repo only) probably expired.
 Manual run: Actions > PM cloud > Run workflow (task, force). Task `check` posts nothing: X + YouTube logins and Claude/Composio (all OK 2026-11-29 18:55 UTC). First real runs: monday 2026-11-30, xpost 2026-12-01 (hype clip), thursday 2026-12-03, youtube 2026-12-09 (hype Short). Claude-cloud routines on claude.ai can't be used (network
 blocks YouTube Studio, Composio, the site; can't push to this repo; see LEARNINGS).
 Mac Desktop tasks egg-smash-monday, egg-smash-thursday, egg-smash-x-post: DISABLED 2026-11-29 (fallback only; re-enable in Claude Desktop > Scheduled if the cloud breaks).
-pm-cloud has run each task once successfully. First scheduled monday run OK 2026-11-30 (fired 17:23 UTC, a backup slot).
+pm-cloud has run each task once successfully. First scheduled monday run OK 2026-11-30 but GitHub fired it 12 h late (17:23 UTC), hence the cron-job.org clock.
 
 ## Access map (Composio: always pass the account id; game properties only)
 - GitHub: personal account only. GIT_ASKPASS=.git/askpass.sh (untracked; prints `gh auth token --user yotamjacob`), GH_TOKEN="$(gh auth token --user yotamjacob)". The active gh login and ssh key are the owner's WORK account: never use them here. OK
