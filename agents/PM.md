@@ -28,7 +28,7 @@ Backup cron slots + a once-a-day guard (agents/cloud-runs.log). Crons are UTC fo
 Manual run: Actions > PM cloud > Run workflow (task, force). Task `check` posts nothing: X + YouTube logins and Claude/Composio (all OK 2026-11-29 18:55 UTC). First real runs: monday 2026-11-30, xpost 2026-12-01 (hype clip), thursday 2026-12-03, youtube 2026-12-09 (hype Short). Claude-cloud routines on claude.ai can't be used (network
 blocks YouTube Studio, Composio, the site; can't push to this repo; see LEARNINGS).
 Mac Desktop tasks egg-smash-monday, egg-smash-thursday, egg-smash-x-post: DISABLED 2026-11-29 (fallback only; re-enable in Claude Desktop > Scheduled if the cloud breaks).
-pm-cloud has run each task once successfully.
+pm-cloud has run each task once successfully. First scheduled monday run OK 2026-11-30 (fired 17:23 UTC, a backup slot).
 
 ## Access map (Composio: always pass the account id; game properties only)
 - GitHub: personal account only. GIT_ASKPASS=.git/askpass.sh (untracked; prints `gh auth token --user yotamjacob`), GH_TOKEN="$(gh auth token --user yotamjacob)". The active gh login and ssh key are the owner's WORK account: never use them here. OK
@@ -44,18 +44,20 @@ pm-cloud has run each task once successfully.
 - GlitchTip: no token. NOT STARTED
 - Remote Control to owner's Mac: refuses all folders, cause unknown. DEAD END, don't retry
 
-## Current state (2026-11-27)
+## Current state (2026-11-30)
 - Play DSA trader status declared 2026-11-27 (account level, public contact email = the game mailbox).
-- Live version 3.12.13 (hype clip tool + clip, 2026-11-29). CI green.
-- Play: 1,000+ installs, no score shown yet, 5 reviews (all answered 2026-11-27).
+- Live version 3.12.13 (hype clip tool + clip, 2026-11-29). CI green, 240 tests pass (2026-11-30).
+- Play: 1,000+ installs, no score shown yet, 6 reviews (all answered; 4-star Galaxy S24 replied 2026-11-30). Vitals: no data yet.
 - Review prompt now asks at stages 2/6/12 (>=21 days apart). Ships to Android users via the web bundle, no build needed.
-- Search: ~37 impressions / 4 clicks per 28 days, almost all brand queries. Guide page "crawled, not indexed".
+- Search wk Nov 22-28: Google 17 impr / 2 clicks (prev 5/0), /play-egg-breaker-online 10 impr pos 9.5 0 clicks (query "egg breaker facebook game"); Bing 14 impr / 0 clicks. Guide page "crawled, not indexed".
+- Proposed to owner 2026-11-30 (await yes/no): (a) retitle /play-egg-breaker-online for "egg breaker facebook game"; (b) first-egg "tap here" pointer for new players (40% of game-started never smash).
 - Discovery shipped: llms.txt, guide FAQ + FAQPage schema, IndexNow on push, noindex on vercel.app host.
 - X strategy: agents/x-strategy.md. Every live post e-mails the owner (subject "Egg Smash X: posted").
 - X: first post live 2026-11-27 (entry -01). Pause lifted 2026-11-27 (upsell, not a challenge). 2026-11-29: Composio browser_use connection vanished; owner asked to reconnect + confirm the profile id.
+- Ads: 2026-11-30 Composio googleads gets 403 USER_PERMISSION_DENIED on 2415992841 (needs manager login-customer-id); owner asked to add the Composio login as a direct Read only user. Until then no Ads numbers.
 - Ads: App campaign "ESA Installs Tier1", 153 installs Oct 28-Nov 2 at ~0.49 ILS each (15/day). Paused Nov 2-26, back on at 5 ILS/day. Target CPA lowered 8 -> 1 ILS on 2026-11-27 at the owner's request; never change budget/bids unasked.
 - Beginner boost shipped 3.12.11: 12 s refill until 3 stages or 72 h. Watch reviews and first-break/stage-complete rates for 2 weeks.
-- Umami 7d to 2026-11-27: 54 visitors, 92 visits, avg 219 s. game-started was 0 until v3.12.10 (duplicate track() bug, fixed); first-smash counted per page load until v3.12.10. First clean funnel week ends 2026-12-04: compare game-started -> first-smash -> first-break by visitors.
+- Umami 7d to 2026-11-30: 83 visitors, 125 visits, avg 211 s; events game-started 109 -> first-smash 65 (60%) -> first-break 39 (60%). Baseline for next Monday (first clean week after the v3.12.10 fix).
 
 ## Backlog (top = next)
 00. 2026-11-29 MIGRATION DONE: PM runs in GitHub Actions (pm-cloud.yml), secrets set by owner, check task green. Watch the first real run of each task (dates in the Scheduled tasks section) and fix anything it trips on.
