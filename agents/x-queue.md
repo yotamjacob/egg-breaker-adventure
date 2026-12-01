@@ -31,7 +31,9 @@ text: |
   The album does not fill itself, but the monkeys help a little.
 
 ### 2026-11-29-03
-status: queued
+status: posted
+posted: 2026-12-01
+url: https://x.com/EggSmashAdv/status/2127765797439525184
 media: clips/hype.mp4
 text: |
   Six monkeys. Six worlds. 400 prizes. One golden egg that refuses to break. 🥚🔨🐒
