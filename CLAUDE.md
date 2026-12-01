@@ -59,14 +59,17 @@ Supabase migrations: the remote history was repaired in v3.10.10, so `supabase d
 ## Android build & sign
 ```bash
 cd android-build
+read -s KEYSTORE_PASS && export KEYSTORE_PASS   # the owner types it; NEVER write it in this repo (public)
 JAVA_HOME=/opt/homebrew/opt/openjdk@21      # Homebrew JDK — Android Studio is not installed on the current Mac
 ~/.gradle/wrapper/dists/gradle-8.14.3-all/*/gradle-8.14.3/bin/gradle --no-daemon bundleRelease   # no gradlew in this checkout
 "$JAVA_HOME/bin/jarsigner" \
-  -keystore android.keystore -storepass 'Eggrolls1246' -keypass 'Eggrolls1246' \
+  -keystore android.keystore -storepass:env KEYSTORE_PASS -keypass:env KEYSTORE_PASS \
   -signedjar app-release-signed.aab \
   app/build/outputs/bundle/release/app-release.aab eggbreaker
 ```
 - **Upload keystore** `android-build/android.keystore` is gitignored (the repo is public — never commit it).
+  Its password is NOT in the repo (removed 2026-12-01; it had been published here, so it should be
+  changed). The owner keeps it privately; agents never ask for it in chat.
   The original was lost with the old Mac (Aug 2026); a new upload key with the same alias/passwords was
   generated 2026-09-16 and an upload-key reset was requested in Play Console (Play App Signing holds
   the real app key, so only the upload key changed). **Backup: iCloud Drive → `EggSmashAdventures-keys/`**
