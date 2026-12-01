@@ -50,11 +50,11 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 - Play: 1,000+ installs, no score shown yet, 6 reviews (all answered; 4-star Galaxy S24 replied 2026-11-30). Vitals: no data yet.
 - Review prompt now asks at stages 2/6/12 (>=21 days apart). Ships to Android users via the web bundle, no build needed.
 - Search wk Nov 22-28: Google 17 impr / 2 clicks (prev 5/0), /play-egg-breaker-online 10 impr pos 9.5 0 clicks (query "egg breaker facebook game"); Bing 14 impr / 0 clicks. Guide page "crawled, not indexed".
-- Proposed to owner 2026-11-30 (await yes/no): (a) retitle /play-egg-breaker-online for "egg breaker facebook game"; (b) first-egg "tap here" pointer for new players (40% of game-started never smash).
+- SHIPPED v3.12.14 (2026-12-01, owner yes): /play-egg-breaker-online title "Egg Breaker Game: Play Free Online, No Download or Login" (+ meta/OG; 'Facebook' kept out of the title) and a first-tap 'TAP!' pointer for new players. Measure: GSC CTR on that page from ~Dec 8; Umami first-smash/game-started (was 60%) on the Dec 7 report.
 - Discovery shipped: llms.txt, guide FAQ + FAQPage schema, IndexNow on push, noindex on vercel.app host.
 - X strategy: agents/x-strategy.md. Every live post e-mails the owner (subject "Egg Smash X: posted").
 - X: first post live 2026-11-27 (entry -01). Pause lifted 2026-11-27 (upsell, not a challenge). 2026-11-29: Composio browser_use connection vanished; owner asked to reconnect + confirm the profile id.
-- Ads: 2026-11-30 Composio googleads gets 403 USER_PERMISSION_DENIED on 2415992841 (needs manager login-customer-id); owner asked to add the Composio login as a direct Read only user. Until then no Ads numbers.
+- Ads: 2026-11-30 Composio googleads gets 403 USER_PERMISSION_DENIED on 2415992841 (needs manager login-customer-id); owner asked to add the Composio login as a direct Read only user (Desktop prompt given 2026-12-01). login-customer-id via COMPOSIO_PROXY_EXECUTE (v23) with 2898754223 or 5257870203 also 403s, so no API-side fix. Until then no Ads numbers.
 - Ads: App campaign "ESA Installs Tier1", 153 installs Oct 28-Nov 2 at ~0.49 ILS each (15/day). Paused Nov 2-26, back on at 5 ILS/day. Target CPA lowered 8 -> 1 ILS on 2026-11-27 at the owner's request; never change budget/bids unasked.
 - Beginner boost shipped 3.12.11: 12 s refill until 3 stages or 72 h. Watch reviews and first-break/stage-complete rates for 2 weeks.
 - Umami 7d to 2026-11-30: 83 visitors, 125 visits, avg 211 s; events game-started 109 -> first-smash 65 (60%) -> first-break 39 (60%). Baseline for next Monday (first clean week after the v3.12.10 fix).
