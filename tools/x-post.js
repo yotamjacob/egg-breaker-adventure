@@ -58,7 +58,17 @@ async function openX() {
 // Stop signals (agents/routine-x-local.txt): anything that is not the normal app.
 async function assertLoggedIn(page) {
   if (/\/login|\/i\/flow\/|account\/access|\/locked/.test(page.url())) throw new Error('STOP: X shows ' + page.url() + ' (logged out, locked or a challenge)');
-  const href = await page.locator('[data-testid="AppTabBar_Profile_Link"]').getAttribute('href', { timeout: 20000 }).catch(() => null);
+  // The sidebar's own Profile link. X's Dec 2026 redesign dropped its data-testid
+  // (tools/save-login.js, 999af76), so accept either the old testid or aria-label "Profile".
+  let href = null;
+  for (let i = 0; i < 20 && !href; i++) {
+    href = await page.evaluate(() => {
+      const a = [...document.querySelectorAll('a[href]')].find(a =>
+        a.matches('[data-testid="AppTabBar_Profile_Link"]') || (a.getAttribute('aria-label') || '').trim().toLowerCase() === 'profile');
+      return a ? a.getAttribute('href') : null;
+    }).catch(() => null);
+    if (!href) await sleep(1000);
+  }
   if (!href || href.toLowerCase() !== `/${HANDLE.toLowerCase()}`) throw new Error(`STOP: not signed in as @${HANDLE} (profile link: ${href}); X may want a verification`);
   const body = (await page.locator('body').innerText().catch(() => '')).slice(0, 4000);
   if (/unusual activity|suspicious|verify your identity|rate limit|temporarily (locked|restricted)|are you a robot/i.test(body)) throw new Error('STOP: X warning on page: ' + body.match(/.{0,80}(unusual activity|suspicious|verify your identity|rate limit|temporarily (locked|restricted)|are you a robot).{0,80}/i)[0]);
@@ -146,14 +156,22 @@ async function main() {
     const { browser, page } = await openX();
     try {
       await page.goto('https://x.com/home', { waitUntil: 'domcontentloaded', timeout: 60000 });
-      await page.locator('[data-testid="AppTabBar_Profile_Link"], [data-testid="loginButton"], input[name="text"]').first().waitFor({ timeout: 30000 }).catch(() => {});
+      await page.locator('[data-testid="AppTabBar_Profile_Link"], a[aria-label="Profile"], [data-testid="loginButton"], input[name="text"]').first().waitFor({ timeout: 30000 }).catch(() => {});
       try { await assertLoggedIn(page); }
       catch (e) {
         await page.screenshot({ path: path.join(ROOT, 'xpost-error.png') }).catch(() => {});
         const body = (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300);
         throw new Error(e.message + ' | url ' + page.url() + ' | title ' + (await page.title().catch(() => '')) + ' | page: ' + body);
       }
-      out({ ok: true, signedInAs: HANDLE });
+      // Composer reachable with the selectors compose() uses (opens it, types nothing, posts nothing).
+      await page.goto('https://x.com/compose/post', { waitUntil: 'domcontentloaded', timeout: 60000 });
+      const composer = await page.locator('[role="dialog"] [data-testid="tweetTextarea_0"]').first().waitFor({ timeout: 30000 }).then(() => true).catch(() => false);
+      const postBtn = composer && await page.locator('[role="dialog"] [data-testid="tweetButton"]').count() > 0;
+      if (!composer || !postBtn) {
+        await page.screenshot({ path: path.join(ROOT, 'xpost-error.png') }).catch(() => {});
+        throw new Error('composer layout changed: textarea ' + composer + ', post button ' + postBtn + ' (update the selectors in compose())');
+      }
+      out({ ok: true, signedInAs: HANDLE, composer: 'ok' });
     } finally { await browser.close(); }
     return;
   }
