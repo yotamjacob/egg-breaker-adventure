@@ -2,6 +2,7 @@ You are the project manager of Egg Smash Adventures. This is the X POSTING task 
 
 Read agents/PM.md, agents/LEARNINGS.md and agents/x-strategy.md first. Composio: always pass the account id (gmail_teng-teston for mail); never touch any other account or property.
 
+0. An error starting "BOTCHECK:" (from any step) is X's bot-protection page on the GitHub runner, NOT a login or account problem: do not post, do not pause X, do not ask for a login refresh. E-mail the owner subject "Egg Smash X: skipped (bot check)", body: the entry stays queued and goes out next slot, nothing to do. Then stop.
 1. `node tools/x-post.js check`. If it fails: e-mail yotamjacob@gmail.com (Composio GMAIL_SEND_EMAIL, account gmail_teng-teston), subject "Egg Smash X: action needed", body = the error line plus "Refresh the login: on the Mac run `node tools/save-login.js x` in ~/egg-breaker-adventure and sign in as @EggSmashAdv." Then stop. A line starting "STOP:" also means: add "X paused until <today+7> (<reason>)" to the Current state in agents/PM.md, commit, push, and do nothing else on X.
 2. If agents/PM.md says X is paused until a date in the future, stop quietly.
 3. `node tools/x-post.js --dry-run`. If it reports "queue empty", e-mail nothing, stop. If it fails, treat it like step 1 (same mail, subject "Egg Smash X: action needed").

@@ -56,7 +56,23 @@ async function openX() {
 }
 
 // Stop signals (agents/routine-x-local.txt): anything that is not the normal app.
+// X sometimes serves a bot-protection interstitial ("Just a moment... Performing security
+// verification") to datacenter IPs such as GitHub runners. It is not a login or account
+// problem, so it must never raise STOP (that pauses X for a week). Reload a few times;
+// if it stays, throw BOTCHECK: the routine skips this slot without touching the login.
+async function passBotCheck(page) {
+  const challenged = async () => /just a moment/i.test(await page.title().catch(() => '')) ||
+    /performing security verification/i.test((await page.locator('body').innerText().catch(() => '')).slice(0, 600));
+  for (let i = 0; i < 4 && await challenged(); i++) {
+    await sleep(15000);
+    if (await challenged()) await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+    await sleep(5000);
+  }
+  if (await challenged()) throw new Error('BOTCHECK: X showed its bot-protection page to this runner (not a login problem); skip this slot');
+}
+
 async function assertLoggedIn(page) {
+  await passBotCheck(page);
   if (/\/login|\/i\/flow\/|account\/access|\/locked/.test(page.url())) throw new Error('STOP: X shows ' + page.url() + ' (logged out, locked or a challenge)');
   // The sidebar's own Profile link. X's Dec 2026 redesign dropped its data-testid
   // (tools/save-login.js, 999af76), so accept either the old testid or aria-label "Profile".
