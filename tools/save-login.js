@@ -21,10 +21,14 @@ const REPO = 'yotamjacob/egg-breaker-adventure';
 const SITES = {
   x: {
     secret: 'X_COOKIES', start: 'https://x.com/login', domains: /(^|\.)x\.com$|(^|\.)twitter\.com$/,
-    done: async page => {
-      const href = await page.locator('[data-testid="AppTabBar_Profile_Link"]').getAttribute('href', { timeout: 2000 }).catch(() => null);
-      return href && href.toLowerCase() === '/eggsmashadv';
-    },
+    // Signed in as @EggSmashAdv: the sidebar's own "Profile" link points at /EggSmashAdv.
+    // X's Dec 2026 redesign dropped the data-testids and moved the sidebar out of <header>,
+    // so match the link by its href and its "Profile" label anywhere on the page.
+    done: async page => page.evaluate(() =>
+      [...document.querySelectorAll('a[href]')].some(a =>
+        (a.getAttribute('href') || '').toLowerCase() === '/eggsmashadv' &&
+        (a.matches('[data-testid="AppTabBar_Profile_Link"]') || (a.getAttribute('aria-label') || '').trim().toLowerCase() === 'profile'))
+    ).catch(() => false),
     hint: 'Sign in to X as @EggSmashAdv in the window that opened.',
   },
   youtube: {
@@ -39,7 +43,8 @@ const SITES = {
   const site = SITES[process.argv[2]];
   if (!site) { console.log('usage: node tools/save-login.js x|youtube'); process.exit(2); }
   const token = execFileSync('gh', ['auth', 'token', '--user', 'yotamjacob']).toString().trim();
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eba-login-'));
+  // LOGIN_DIR reuses the Chrome profile of an earlier run that timed out, so you need not sign in again.
+  const dir = process.env.LOGIN_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'eba-login-'));
   // Real Chrome, no automation banner flags, so Google and X treat it like a normal browser.
   const ctx = await chromium.launchPersistentContext(dir, {
     channel: 'chrome', headless: false, viewport: null,
