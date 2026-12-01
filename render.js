@@ -432,6 +432,32 @@ function renderEggTray() {
   startTimerCountdown(timerSlots);
   // Kick off idle wiggles
   initEggWiggles();
+  showFirstTapHint(tray, positions);
+}
+
+// ==================== FIRST-TAP HINT (v3.12.14) ====================
+// New players only: a bobbing "tap" pointer under one egg until the very first
+// smash (Umami, Nov 2026: ~40% of game-started never recorded first-smash).
+// A sibling in the tray, never a class on .egg-slot (smash-animation cascade
+// rules), pointer-events:none so it can never eat a tap. smashEgg() removes it.
+function showFirstTapHint(tray, positions) {
+  if (G.firstSmashAt || G.totalEggs || G.totalEmpties) return;
+  let idx = -1;
+  G.roundEggs.forEach((e, i) => {
+    const fx = e.effects || [];
+    if (idx < 0 && !e.broken && !e.expired && !fx.includes('runny') && !fx.includes('balloon') && !fx.includes('teleport')) idx = i;
+  });
+  if (idx < 0) return;
+  const pos = positions[idx];
+  const big = (EGG_REGISTRY[G.roundEggs[idx].type] || {}).big;
+  const hint = document.createElement('div');
+  hint.className = 'first-tap-hint';
+  hint.setAttribute('aria-hidden', 'true');
+  hint.innerHTML = '<span class="first-tap-finger">👆</span><span class="first-tap-label">TAP!</span>';
+  // Over the egg's lower-right, so it can only belong to this egg.
+  hint.style.left = (pos.x + (big ? 80 : 58)) + 'px';
+  hint.style.top = (pos.y + (big ? 72 : 52)) + 'px';
+  tray.appendChild(hint);
 }
 
 // ==================== RUNNY EGG DRIFT ====================

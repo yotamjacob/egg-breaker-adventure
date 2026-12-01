@@ -272,6 +272,21 @@
   100%{transform:rotate(40deg)}
 }
 
+/* First-tap hint for brand-new players (render.js showFirstTapHint, v3.12.14) */
+.first-tap-hint{
+  position:absolute;z-index:4;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;
+  translate:-50% 0;
+  animation:first-tap-bob .9s ease-in-out infinite;
+}
+.first-tap-finger{font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.first-tap-label{
+  font-family:var(--px);font-size:10px;color:#fff;margin-top:2px;
+  text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.8);
+}
+@keyframes first-tap-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion: reduce){.first-tap-hint{animation:none}}
+
 /* Individual egg */
 .egg-slot{
   position:absolute;cursor:pointer;

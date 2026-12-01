@@ -700,6 +700,7 @@ function smashEgg(index) {
   // fired on every page load. Players with any earlier progress count as done.
   if (!G.firstSmashAt && !G.totalEggs && !G.totalEmpties) {
     G.firstSmashAt = Date.now();
+    document.querySelectorAll('.first-tap-hint').forEach(h => h.remove());
     track('first-smash');
     if (typeof metaTrack === 'function') metaTrack('FirstSmash');
   }
