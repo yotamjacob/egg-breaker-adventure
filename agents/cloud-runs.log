@@ -1,3 +1,4 @@
 # pm-cloud runs: "<Israel date> <task> ok <UTC time> <run id>". The workflow guard reads this; one line per successful run.
 2026-11-30 monday ok 17:27Z 46472793375
 2026-12-01 xpost ok 14:04Z 46662794030
+2026-12-02 youtube ok 15:04Z 46909632524
