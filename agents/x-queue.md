@@ -45,6 +45,14 @@ status: queued
 text: |
   Question for egg smashers: do you save your multipliers for the rare eggs, or smash everything the second you get one? 🔨
 
+### 2026-12-03-01
+status: queued
+media: clips/hype-2026-12-03.mp4
+text: |
+  Rage mode on, multipliers stacked, a whale in the album and a golden egg that just laughs at us. 🔨🐒🥚
+  Fifteen seconds of why we keep tapping.
+  https://www.eggbreakeradventure.com/?utm_source=x&utm_medium=social&utm_campaign=hype2
+
 ### 2026-11-27-03
 status: queued
 media: clips/smash.mp4
