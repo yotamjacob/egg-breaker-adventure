@@ -33,3 +33,4 @@ DELETED the video (nrfRCbyiYgw, "Deleted video" in the uploads list) within a mi
 | clips/combo.mp4 | When the multipliers line up 😮 x2, x3, CAUGHT! | 2026-12-02 17:00 | https://youtube.com/shorts/g9Jao2ICPe4 | live |
 | clips/theegg.mp4 | A swarm of flying monkeys vs one golden egg 🐒🥚 | 2026-12-06 17:00 | https://youtube.com/shorts/XXS_GY7JpS0 | scheduled |
 | clips/hype.mp4 | 6 monkeys, 6 worlds, 1 egg that refuses to break 🥚🔨🐒 | 2026-12-09 17:00 | - | ready |
+| clips/hype-2026-12-03.mp4 | Rage mode, 6 worlds and a whale in the album 🐳🔨 | 2026-12-13 17:00 | - | ready |
