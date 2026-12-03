@@ -44,9 +44,12 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 - GlitchTip: no token. NOT STARTED
 - Remote Control to owner's Mac: refuses all folders, cause unknown. DEAD END, don't retry
 
-## Current state (2026-11-30)
+## Current state (2026-12-03)
 - Play DSA trader status declared 2026-11-27 (account level, public contact email = the game mailbox).
-- Live version 3.12.13 (hype clip tool + clip, 2026-11-29). CI green, 240 tests pass (2026-11-30).
+- Live version 3.12.15 (2026-12-03). CI green, 240 tests pass.
+- SHIPPED v3.12.15 (thursday 2026-12-03): /what-happened-to-egg-breaker title "Egg Breaker Facebook Game: What Happened, and Where to Play Now", H1 + meta + llms.txt. Target "egg breaker facebook game" (30d: that page pos 5.9, 10 impr, 0 clicks; the only query with data). Measure CTR from ~Dec 10.
+- GSC 2026-12-03: 9/10 sitemap URLs indexed; guide still "crawled, not indexed" (last crawl Aug 20). Bing quota 100/day; submitted what-happened, play-online, llms.txt.
+- X queue 2026-12-03: Dec 4 question, Dec 8 hype2 (clips/hype-2026-12-03.mp4), Dec 11 smash, Dec 15 theegg. YT: theegg scheduled Dec 6, hype ready Dec 9, hype-2026-12-03 ready Dec 13.
 - Play: 1,000+ installs, no score shown yet, 6 reviews (all answered; 4-star Galaxy S24 replied 2026-11-30). Vitals: no data yet.
 - Review prompt now asks at stages 2/6/12 (>=21 days apart). Ships to Android users via the web bundle, no build needed.
 - Search wk Nov 22-28: Google 17 impr / 2 clicks (prev 5/0), /play-egg-breaker-online 10 impr pos 9.5 0 clicks (query "egg breaker facebook game"); Bing 14 impr / 0 clicks. Guide page "crawled, not indexed".
