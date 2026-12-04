@@ -10,10 +10,14 @@ on:
       mode:
         description: 'report = reviews + vitals; reply = post replies; listing = read store listing; listing-update = patch it (owner yes only)'
         type: choice
-        options: [report, reply, listing, listing-update]
+        options: [report, reply, listing, listing-update, screenshots]
         default: report
       replies:
         description: 'reply mode only: JSON [{"reviewId":"...","text":"..."}]'
+        type: string
+        default: ''
+      shots:
+        description: 'screenshots only: comma-separated repo paths, in carousel order'
         type: string
         default: ''
       listing:
@@ -39,6 +43,7 @@ jobs:
           MODE: ${{ inputs.mode }}
           REPLIES: ${{ inputs.replies }}
           LISTING: ${{ inputs.listing }}
+          SHOTS: ${{ inputs.shots }}
         run: node tools/play-console.js
       - name: Upload report
         if: ${{ inputs.mode == 'report' && always() }}

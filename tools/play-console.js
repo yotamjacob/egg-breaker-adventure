@@ -17,6 +17,9 @@
 //                   "fullDescription":"..."}' (any subset of the three texts) patches that
 //                   language and commits the edit (Google reviews it before it goes live).
 //                   ONLY with the owner's explicit yes for that exact text (agents/PM.md).
+//   MODE=screenshots -> SHOTS='marketing/store-shots/01-smash.png,...' replaces ALL en-US phone
+//                   screenshots with these files, in this order, in one edit (nothing goes
+//                   live unless every upload succeeds). Owner yes only.
 //
 // Service account: eggsmash-pm@egg-breaker-adventures-revival.iam.gserviceaccount.com
 // Play permissions: View app information, View app quality information, Reply to reviews.
@@ -213,6 +216,31 @@ function summary(lines) {
     const c = await api(token, 'POST', `${EDITS}/${id}:commit`);
     if (!c.ok) { await api(token, 'DELETE', `${EDITS}/${id}`); die(`edits.commit HTTP ${c.status}: ${JSON.stringify(c.data).slice(0, 300)}`); }
     summary(['## Play listing updated', `- ${lang}: ${Object.keys(patch).join(', ')} committed (edit ${id}); Google reviews it before it goes live`]);
+    return;
+  }
+
+  if (MODE === 'screenshots') {
+    const files = (process.env.SHOTS || '').split(',').map(x => x.trim()).filter(Boolean);
+    if (files.length < 2 || files.length > 8) die('SHOTS must list 2-8 files');
+    for (const f of files) if (!/\.(png|jpe?g)$/i.test(f) || !fs.existsSync(f)) die('missing or not an image: ' + f);
+    const lang = process.env.LANG_CODE || 'en-US';
+    const e = await api(token, 'POST', EDITS, {});
+    if (!e.ok) die(`edits.insert HTTP ${e.status}: ${JSON.stringify(e.data).slice(0, 300)}`);
+    const id = e.data.id;
+    const fail = async msg => { await api(token, 'DELETE', `${EDITS}/${id}`); die(msg + ' (edit discarded, store unchanged)'); };
+    const del = await api(token, 'DELETE', `${EDITS}/${id}/listings/${lang}/phoneScreenshots`);
+    if (!del.ok) await fail(`images.deleteall HTTP ${del.status}: ${JSON.stringify(del.data).slice(0, 300)}`);
+    const lines = ['## Play screenshots'];
+    for (const f of files) {
+      const r = await fetch(`https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/${PKG}/edits/${id}/listings/${lang}/phoneScreenshots?uploadType=media`, {
+        method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': /png$/i.test(f) ? 'image/png' : 'image/jpeg' }, body: fs.readFileSync(f) });
+      if (!r.ok) await fail(`upload ${f} HTTP ${r.status}: ${(await r.text()).slice(0, 300)}`);
+      lines.push(`- uploaded ${f}`);
+    }
+    const c = await api(token, 'POST', `${EDITS}/${id}:commit`);
+    if (!c.ok) await fail(`edits.commit HTTP ${c.status}: ${JSON.stringify(c.data).slice(0, 300)}`);
+    lines.push(`- committed edit ${id} (${files.length} phone screenshots, ${lang}); Google reviews it before it goes live`);
+    summary(lines);
     return;
   }
 
