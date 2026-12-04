@@ -32,7 +32,7 @@ VERIFIED PROVENANCE — use these names, do not substitute others:
 
 It is a casual/idle egg-smashing and collection game:
   - Smash eggs with a hammer, roll prizes, complete collections to unlock stages
-  - 6 monkey companions, 8-9 stages each, 353 collectible items total
+  - 6 monkey companions, 9-10 stages each, 400 collectible items total
   - 7 egg tiers from Normal up to the 100-hit Century Egg
   - No ads, no energy timers, no paywalls
 

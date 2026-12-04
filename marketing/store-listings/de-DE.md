@@ -15,7 +15,7 @@ Egg-Breaker-Klassiker, neu gebaut. Eier zerschlagen, Album füllen. Ohne Werbung
 ## Full description
 
 ```
-Zerschlage Eier mit dem Hammer. Jeder Treffer bringt Gold, Sternsplitter oder eines von 353 Sammelobjekten. Fülle das Album einer Stufe und die nächste öffnet sich.
+Zerschlage Eier mit dem Hammer. Jeder Treffer bringt Gold, Sternsplitter oder eines von 400 Sammelobjekten. Fülle das Album einer Stufe und die nächste öffnet sich.
 
 Egg Smash Adventures ist ein Fan-Revival des Facebook-Klassikers Egg Breaker, von einem einzelnen Entwickler für Android komplett neu gebaut. Keine Werbung, keine Bezahlschranken, nur die Spielschleife, die das Original so schwer weglegbar machte.
 
@@ -23,7 +23,7 @@ EIER ZERSCHLAGEN, PREISE GEWINNEN
 Sieben Ei-Arten, vom gewöhnlichen Normal-Ei bis zum 100-Treffer-Century-Ei. Seltenere Eier brauchen mehr Treffer und zahlen deutlich mehr. Manche rutschen über das Tablett, manche laufen auf Zeit, Ballon-Eier zahlen zehnfach bei langem Drücken, und Teleport-Eier beamen sich bei jedem Treffer weg.
 
 DAS ALBUM FÜLLEN
-353 Objekte in sechs Themenwelten. Vervollständige die Sammlung einer Stufe, um die nächste freizuschalten, von Tropical Paradise bis zum Cloud Kingdom und darüber hinaus.
+400 Objekte in sechs Themenwelten. Vervollständige die Sammlung einer Stufe, um die nächste freizuschalten, von Tropical Paradise bis zum Cloud Kingdom und darüber hinaus.
 
 SECHS AFFEN-BEGLEITER
 Mr. Monkey, Steampunk Monkey, Princess Monkey, Space Cadette, Odin Grímnir und Sun Wukong. Jeder hat einen passiven Bonus, der deine Spielweise verändert: mehr Gold, mehr Sternsplitter, mehr Objekte oder Preise aus der nächsthöheren Ei-Stufe.

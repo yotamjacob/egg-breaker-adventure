@@ -15,7 +15,7 @@ O clássico Egg Breaker, refeito. Quebre ovos, complete o álbum. Sem anúncios.
 ## Full description
 
 ```
-Quebre ovos com um martelo. Cada golpe rende ouro, fragmentos de estrela ou um dos 353 itens colecionáveis. Complete o álbum de uma fase e a próxima se abre.
+Quebre ovos com um martelo. Cada golpe rende ouro, fragmentos de estrela ou um dos 400 itens colecionáveis. Complete o álbum de uma fase e a próxima se abre.
 
 Egg Smash Adventures é um revival feito por fã do clássico do Facebook Egg Breaker, reconstruído do zero para Android por um único desenvolvedor. Sem anúncios e sem paywall, só o ciclo de jogo que tornava o original tão difícil de largar.
 
@@ -23,7 +23,7 @@ QUEBRE OVOS, GANHE PRÊMIOS
 Sete tipos de ovo, do ovo Normal de todo dia ao Century Egg de 100 golpes. Ovos mais raros exigem mais golpes e pagam muito mais. Alguns deslizam pela bandeja, outros têm cronômetro, ovos balão pagam dez vezes se você segurar o toque, e ovos teleportadores somem a cada golpe.
 
 COMPLETE O ÁLBUM
-353 itens em seis mundos temáticos. Complete a coleção de uma fase para desbloquear a próxima, de Tropical Paradise até Cloud Kingdom e além.
+400 itens em seis mundos temáticos. Complete a coleção de uma fase para desbloquear a próxima, de Tropical Paradise até Cloud Kingdom e além.
 
 SEIS MACACOS COMPANHEIROS
 Mr. Monkey, Steampunk Monkey, Princess Monkey, Space Cadette, Odin Grímnir e Sun Wukong. Cada um tem um bônus passivo que muda seu jeito de jogar: mais ouro, mais fragmentos de estrela, mais itens ou prêmios do nível de ovo seguinte.

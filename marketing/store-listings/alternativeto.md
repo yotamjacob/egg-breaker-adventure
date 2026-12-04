@@ -63,18 +63,18 @@ OSes for a browser game reads as platform-padding and invites scrutiny.
 275 characters. No URLs, no marketing language:
 
 ```
-A browser and Android game in which the player breaks eggs with a hammer to win prizes and complete collections. An independent recreation of Egg Breaker Adventures, a Facebook game that became unplayable when Flash ended in 2020. 353 items, 53 stages, six monkey companions.
+A browser and Android game in which the player breaks eggs with a hammer to win prizes and complete collections. An independent recreation of Egg Breaker Adventures, a Facebook game that became unplayable when Flash ended in 2020. 400 items, 53 stages, six monkey companions.
 ```
 
 Two alternates, if you want a different emphasis — both also under the limit:
 
 ```
-Egg Smash Adventures is a browser and Android collection game in which the player breaks eggs with a hammer to win prizes. An independent recreation of the Facebook game Egg Breaker Adventures, with 353 collectible items across 53 stages and six monkey companions.
+Egg Smash Adventures is a browser and Android collection game in which the player breaks eggs with a hammer to win prizes. An independent recreation of the Facebook game Egg Breaker Adventures, with 400 collectible items across 53 stages and six monkey companions.
 ```
 *(264 characters — leads with the product name, drops the history hook entirely.)*
 
 ```
-A browser and Android collection game in which the player breaks eggs with a hammer to win prizes and fill an album. An independent recreation of the Facebook game Egg Breaker Adventures, with 353 items across 53 stages, six monkey companions and no advertisements.
+A browser and Android collection game in which the player breaks eggs with a hammer to win prizes and fill an album. An independent recreation of the Facebook game Egg Breaker Adventures, with 400 items across 53 stages, six monkey companions and no advertisements.
 ```
 *(265 characters — no date claim at all.)*
 
@@ -89,7 +89,7 @@ No URLs, no contact details, no marketing language. Paste as-is:
 ```
 Egg Smash Adventures is a browser and Android game in which the player breaks eggs with a hammer to win prizes and complete themed collections. It is an independent recreation of Egg Breaker Adventures, a Facebook game that ran from 2008 until Flash ended in 2020.
 
-Each tap spends a hammer and damages the egg on screen. Rarer egg tiers take more hits and pay out proportionally more: gold, star pieces, multipliers, and the collectible items that fill the album. There are seven egg tiers and 353 items spread across 53 stages, and completing a stage's collection unlocks the next one.
+Each tap spends a hammer and damages the egg on screen. Rarer egg tiers take more hits and pay out proportionally more: gold, star pieces, multipliers, and the collectible items that fill the album. There are seven egg tiers and 400 items spread across 53 stages, and completing a stage's collection unlocks the next one.
 
 Six monkey companions each apply a passive bonus to gold, item drop rate or star pieces, and each gates its own themed set of stages. Gold buys nine hammer types, hats and permanent upgrades. Three active skills, Monkey Rage, Golden Goose and Banana Shake, can be triggered during play, and a starfall bonus round fires once enough star pieces are collected. The game includes over a hundred achievements and a daily reward streak.
 
@@ -102,7 +102,7 @@ Condensed variant, if the full-description field turns out to be tighter than ex
 Still ~600 characters — this is **not** a fit for the 290-character short description above:
 
 ```
-Egg Smash Adventures is a browser and Android collection game in which the player breaks eggs with a hammer to win prizes. It is an independent recreation of Egg Breaker Adventures, a Facebook game that ran from 2008 until Flash ended in 2020. Seven egg tiers drop gold, star pieces, multipliers and collectible items across 353 items and 53 stages, with six monkey companions that each apply a passive bonus and gate their own stages. Hammers regenerate on a timer, there are no advertisements, and optional one-time in-app purchases are available on Android. It installs as a progressive web app and runs offline.
+Egg Smash Adventures is a browser and Android collection game in which the player breaks eggs with a hammer to win prizes. It is an independent recreation of Egg Breaker Adventures, a Facebook game that ran from 2008 until Flash ended in 2020. Seven egg tiers drop gold, star pieces, multipliers and collectible items across 400 items and 53 stages, with six monkey companions that each apply a passive bonus and gate their own stages. Hammers regenerate on a timer, there are no advertisements, and optional one-time in-app purchases are available on Android. It installs as a progressive web app and runs offline.
 ```
 
 ### Meta — "Note about your changes" (optional, but do fill it)
@@ -177,7 +177,7 @@ Regenerate with `node tools/capture-shots.js` if the UI has changed since the la
 ## Keeping this honest
 
 Every number above is read from `config.js` / `data.js` as of v3.0.5:
-7 egg tiers · 6 monkeys · 53 stages · 353 items · 9 hammers · 109 achievements
+7 egg tiers · 6 monkeys · 53 stages · 400 items · 9 hammers · 109 achievements
 (102 visible + 7 secret). If those get retuned, this file and `egg-breaker-guide.html`
 both go stale — nothing enforces it automatically.
 

@@ -36,7 +36,7 @@ function dataUri(file) {
 // three carry the pitch: the loop, the collection, the characters.
 const SHOTS = [
   { name: 'smash',   src: 'smash.jpg',   h1: 'SMASH EGGS',           sub: 'Crack them open for <b>gold and rare prizes</b>' },
-  { name: 'album',   src: 'album.jpg',   h1: 'FILL THE ALBUM',       sub: '<b>353 items</b> across six worlds. Finish a stage, unlock the next' },
+  { name: 'album',   src: 'album.jpg',   h1: 'FILL THE ALBUM',       sub: '<b>400 items</b> across six worlds. Finish a stage, unlock the next' },
   { name: 'monkeys', src: 'monkeys.jpg', h1: 'SIX MONKEYS',          sub: 'Every companion has a bonus that <b>changes how you play</b>' },
   { name: 'away',    src: 'away.png',    h1: 'PLAYS WHILE YOU SLEEP', sub: 'The Auto-Smasher keeps cracking. Come back to a <b>full report</b>' },
   { name: 'noads',   src: 'noads.jpg',   h1: 'NO ADS.',              sub: 'Hammers regenerate on their own. <b>Nothing is locked</b> behind a paywall' },

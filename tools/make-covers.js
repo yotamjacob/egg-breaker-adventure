@@ -119,7 +119,7 @@ ${BASE_CSS}
     <p class="sub">The <b>Facebook egg-breaking classic</b>, rebuilt. Smash eggs, win prizes, finish the album.</p>
     <div class="mkrow">${monkeys.map(m => `<div class="mk"><img src="${m}"></div>`).join('')}</div>
     <div class="chips">
-      <div class="chip"><b>353</b> collectibles</div>
+      <div class="chip"><b>400</b> collectibles</div>
       <div class="chip"><b>6</b> monkeys</div>
       <div class="chip">No ads</div>
     </div>
@@ -178,7 +178,7 @@ ${BASE_CSS}
   <h1>EGG<br>SMASH<span class="sm">ADVENTURES</span></h1>
   <div class="mkrow">${monkeys.map(m => `<div class="mk"><img src="${m}"></div>`).join('')}</div>
   <div class="chips">
-    <div class="chip"><b>353</b> items</div>
+    <div class="chip"><b>400</b> items</div>
     <div class="chip"><b>6</b> monkeys</div>
     <div class="chip">No ads</div>
   </div>
@@ -219,7 +219,7 @@ const TARGETS = [
   { name: 'cover-landscape-1920x1080.png', html: landscape, w: 1920, h: 1080 },
   { name: 'cover-portrait-800x1200.png',   html: portrait,  w: 800,  h: 1200 },
   { name: 'forum-1-gameplay-800x600.png',
-    html: forumShot(play, album, 'Smash eggs to fill the collection · <b>353 items</b> across six worlds'),
+    html: forumShot(play, album, 'Smash eggs to fill the collection · <b>400 items</b> across six worlds'),
     w: 800, h: 600 },
   { name: 'forum-2-progression-800x600.png',
     html: forumShot(monkeysShot, shopShot, 'Six monkey companions, each a themed world · gear with real stat effects'),

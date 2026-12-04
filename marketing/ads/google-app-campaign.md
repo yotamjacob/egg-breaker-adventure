@@ -8,7 +8,7 @@ Order does not matter; Google mixes and tests combinations. Keep at least 5 of e
 - `Smash Eggs, Win Prizes` (22)
 - `Egg Breaker Classic, Rebuilt` (28)
 - `No Ads. No Paywalls.` (20)
-- `353 Items to Collect` (20)
+- `400 Items to Collect` (20)
 - `Plays While You Sleep` (21)
 
 ## Descriptions (≤90)

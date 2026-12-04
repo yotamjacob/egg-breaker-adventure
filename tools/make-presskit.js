@@ -68,7 +68,7 @@ unlock the next stage — and drops what did not age well: no interstitial
 ads, no rewarded video, no eight-hour energy waits.
 
 The revival adds six monkey companions, each with their own themed world
-of 8-9 stages, a passive bonus and a full collection to complete, for 353
+of 9-10 stages, a passive bonus and a full collection to complete, for 400
 collectible items in total. Seven egg tiers run from the everyday Normal
 egg to the 100-hit Century Egg. Hats and hammers carry real stat effects,
 three active skills add moment-to-moment decisions, and optional Google
@@ -84,7 +84,7 @@ KEY FACTS
 
 FEATURES
 - 6 monkey companions, each with a themed world and passive bonus
-- 8-9 stages per monkey, 353 collectible items in total
+- 9-10 stages per monkey, 400 collectible items in total
 - 7 egg tiers, from Normal up to the mythical Century Egg
 - 9 hammers and 5 hats, all with real stat effects
 - 3 active skills: Monkey Rage, Golden Goose, Banana Shake

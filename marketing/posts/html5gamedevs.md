@@ -48,7 +48,7 @@ https://egg-breaker-adventures.vercel.app/
 
 What's in it:
 - 6 monkey companions, each with their own world of 8 to 9 stages
-- 353 items to collect
+- 400 items to collect
 - 7 egg tiers, from a 1 hit Normal egg up to a 100 hit Century Egg
 - 8 hammers and 5 hats, all with real stat effects
 - No ads, no energy timers, no paywalls

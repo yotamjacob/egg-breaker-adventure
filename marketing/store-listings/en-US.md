@@ -17,7 +17,7 @@ Egg Breaker classic, rebuilt. Smash eggs, fill the album. No ads, no paywalls.
 ## Full description
 
 ```
-Smash eggs with a hammer. Every crack pays out gold, star pieces or one of 353 collectible items. Fill a stage's album and the next one opens up.
+Smash eggs with a hammer. Every crack pays out gold, star pieces or one of 400 collectible items. Fill a stage's album and the next one opens up.
 
 Egg Smash Adventures is a fan revival of the Facebook classic Egg Breaker, rebuilt from scratch for Android by one developer who missed it. No ads and no paywalls, just the loop that made the original so hard to put down.
 
@@ -25,7 +25,7 @@ SMASH EGGS, WIN PRIZES
 Seven kinds of egg, from everyday Normal eggs to the 100-hit Century Egg. Rarer eggs take more hits and pay far more. Some slide around the tray, some run on a timer, balloon eggs pay ten times if you long-press them, and teleporting eggs beam away every time you hit them.
 
 FILL THE ALBUM
-353 items across six themed worlds. Complete a stage's collection to unlock the next, from Tropical Paradise all the way to the Cloud Kingdom and beyond.
+400 items across six themed worlds. Complete a stage's collection to unlock the next, from Tropical Paradise all the way to the Cloud Kingdom and beyond.
 
 SIX MONKEY COMPANIONS
 Mr. Monkey, Steampunk Monkey, Princess Monkey, Space Cadette, Odin Grímnir and Sun Wukong. Each has a passive bonus that changes how you play: more gold, more star pieces, more items, or prizes from the next egg tier up.
@@ -41,6 +41,9 @@ Special hammers and hats with real effects, not decoration. The hammer you equip
 
 STARFALL AND MULTIPLIERS
 Collect star pieces to trigger Starfall, a rain of stars that clears the whole tray. Stack multipliers before cracking a rare egg for one enormous payout.
+
+THE EGG
+One golden egg that never breaks. Send a swarm of flying monkeys at it, peel back its shell layer by layer, and earn permanent Blessings that boost the main game. It even keeps going at a slower pace while you are away.
 
 CLOUD SAVE
 Sign in with Google and your progress follows you across devices and reinstalls. Entirely optional. The game works fully without an account.

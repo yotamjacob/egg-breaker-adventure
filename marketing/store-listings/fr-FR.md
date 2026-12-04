@@ -15,7 +15,7 @@ Le classique Egg Breaker, refait. Casse des œufs, remplis l'album. Sans pubs.
 ## Full description
 
 ```
-Casse des œufs au marteau. Chaque coup rapporte de l'or, des éclats d'étoile ou l'un des 353 objets à collectionner. Remplis l'album d'un niveau et le suivant s'ouvre.
+Casse des œufs au marteau. Chaque coup rapporte de l'or, des éclats d'étoile ou l'un des 400 objets à collectionner. Remplis l'album d'un niveau et le suivant s'ouvre.
 
 Egg Smash Adventures est un revival fait par un fan du classique Facebook Egg Breaker, reconstruit de zéro pour Android par un seul développeur. Pas de pubs, pas de paywall, juste la boucle de jeu qui rendait l'original si difficile à lâcher.
 
@@ -23,7 +23,7 @@ CASSE DES ŒUFS, GAGNE DES PRIX
 Sept sortes d'œufs, de l'œuf Normal de tous les jours au Century Egg à 100 coups. Les œufs rares demandent plus de coups et rapportent bien plus. Certains glissent sur le plateau, d'autres sont chronométrés, les œufs ballons paient dix fois si tu les maintiens appuyés, et les œufs téléporteurs disparaissent à chaque coup.
 
 REMPLIS L'ALBUM
-353 objets répartis dans six mondes à thème. Complète la collection d'un niveau pour débloquer le suivant, de Tropical Paradise jusqu'au Cloud Kingdom et au-delà.
+400 objets répartis dans six mondes à thème. Complète la collection d'un niveau pour débloquer le suivant, de Tropical Paradise jusqu'au Cloud Kingdom et au-delà.
 
 SIX SINGES COMPAGNONS
 Mr. Monkey, Steampunk Monkey, Princess Monkey, Space Cadette, Odin Grímnir et Sun Wukong. Chacun a un bonus passif qui change ta façon de jouer : plus d'or, plus d'éclats d'étoile, plus d'objets, ou des prix du palier d'œuf supérieur.

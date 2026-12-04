@@ -15,7 +15,7 @@ El clásico Egg Breaker, rehecho. Rompe huevos, llena el álbum. Sin anuncios.
 ## Full description
 
 ```
-Rompe huevos con un martillo. Cada golpe paga oro, fragmentos de estrella o uno de los 353 objetos coleccionables. Completa el álbum de una fase y se abre la siguiente.
+Rompe huevos con un martillo. Cada golpe paga oro, fragmentos de estrella o uno de los 400 objetos coleccionables. Completa el álbum de una fase y se abre la siguiente.
 
 Egg Smash Adventures es un revival hecho por fans del clásico de Facebook Egg Breaker, reconstruido desde cero para Android por un único desarrollador. Sin anuncios y sin muros de pago, solo el bucle que hacía tan difícil soltar el original.
 
@@ -23,7 +23,7 @@ ROMPE HUEVOS, GANA PREMIOS
 Siete tipos de huevo, desde el huevo Normal de cada día hasta el Century Egg de 100 golpes. Los huevos raros necesitan más golpes y pagan mucho más. Algunos se deslizan por la bandeja, otros van con temporizador, los huevos globo pagan diez veces si los mantienes pulsados y los huevos teletransportadores desaparecen con cada golpe.
 
 LLENA EL ÁLBUM
-353 objetos en seis mundos temáticos. Completa la colección de una fase para desbloquear la siguiente, desde Tropical Paradise hasta Cloud Kingdom y más allá.
+400 objetos en seis mundos temáticos. Completa la colección de una fase para desbloquear la siguiente, desde Tropical Paradise hasta Cloud Kingdom y más allá.
 
 SEIS MONOS COMPAÑEROS
 Mr. Monkey, Steampunk Monkey, Princess Monkey, Space Cadette, Odin Grímnir y Sun Wukong. Cada uno tiene una bonificación pasiva que cambia tu forma de jugar: más oro, más fragmentos de estrella, más objetos o premios del siguiente nivel de huevo.

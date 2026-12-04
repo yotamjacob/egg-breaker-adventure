@@ -62,6 +62,9 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 - Beginner boost shipped 3.12.11: 12 s refill until 3 stages or 72 h. Watch reviews and first-break/stage-complete rates for 2 weeks.
 - Umami 7d to 2026-11-30: 83 visitors, 125 visits, avg 211 s; events game-started 109 -> first-smash 65 (60%) -> first-break 39 (60%). Baseline for next Monday (first clean week after the v3.12.10 fix).
 
+## Proposals awaiting the owner (present these in chat; apply only after an explicit yes)
+- P1 2026-12-04 Play listing, facts: the live full description says "353 collectible items" twice; the game has 400 items in 59 stages since the legend stages, and The Egg mode is not mentioned. Proposed text = the full description in marketing/store-listings/en-US.md (353 -> 400, new "THE EGG" paragraph; title and short description unchanged). Apply: play-console.yml mode=listing-update with fullDescription only. Also stale: the album store screenshot caption says "353 items" (tools/make-store-shots.js now says 400; regenerate + upload by hand in Play Console), and the Ads asset headline "353 Items to Collect" (change in Google Ads only with the owner's yes).
+
 ## Backlog (top = next)
 00. 2026-11-29 MIGRATION DONE: PM runs in GitHub Actions (pm-cloud.yml), secrets set by owner, check task green. Watch the first real run of each task (dates in the Scheduled tasks section) and fix anything it trips on.
 0. X RESUMED 2026-11-29 via Claude in Chrome (egg-smash-x-post, Tue+Fri 16:00, first run 2026-12-01). POSTING ONLY: automated follows/likes are off (X automation rules, 3-day-old account); propose engagement to the owner after ~4 weeks of clean posting. X scheduler had 0 scheduled posts on 2026-11-29, so the 4 queued drafts are unposted. Thursday task queues 2/week.
