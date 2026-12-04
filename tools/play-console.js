@@ -9,6 +9,14 @@
 //                   and the job summary.
 //   MODE=reply   -> REPLIES='[{"reviewId":"...","text":"..."}]' posts each reply
 //                   (Play limit: 350 characters). Already-answered reviews are skipped.
+//   MODE=listing -> reads the store listing (every language: title, short + full
+//                   description, video) and the image counts/URLs, written to
+//                   play-listing.json + a PLAY_LISTING_JSON log line. Opens an edit
+//                   and deletes it again: changes nothing.
+//   MODE=listing-update -> LISTING='{"language":"en-US","title":"...","shortDescription":"...",
+//                   "fullDescription":"..."}' (any subset of the three texts) patches that
+//                   language and commits the edit (Google reviews it before it goes live).
+//                   ONLY with the owner's explicit yes for that exact text (agents/PM.md).
 //
 // Service account: eggsmash-pm@egg-breaker-adventures-revival.iam.gserviceaccount.com
 // Play permissions: View app information, View app quality information, Reply to reviews.
@@ -158,6 +166,54 @@ function summary(lines) {
     }
     summary(lines);
     process.exit(failed ? 1 : 0);
+  }
+
+  const EDITS = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PKG}/edits`;
+
+  if (MODE === 'listing') {
+    const e = await api(token, 'POST', EDITS, {});
+    if (!e.ok) die(`edits.insert HTTP ${e.status}: ${JSON.stringify(e.data).slice(0, 300)} (the service account needs Play permission to view/edit the store listing)`);
+    const id = e.data.id;
+    try {
+      const det = await api(token, 'GET', `${EDITS}/${id}/details`);
+      const ls = await api(token, 'GET', `${EDITS}/${id}/listings`);
+      if (!ls.ok) die(`listings.list HTTP ${ls.status}: ${JSON.stringify(ls.data).slice(0, 300)}`);
+      const listings = [];
+      for (const l of ls.data.listings || []) {
+        const images = {};
+        for (const t of ['icon', 'featureGraphic', 'phoneScreenshots', 'sevenInchScreenshots', 'tenInchScreenshots', 'promoGraphic']) {
+          const im = await api(token, 'GET', `${EDITS}/${id}/listings/${l.language}/${t}`);
+          images[t] = im.ok ? (im.data.images || []).map(x => x.url) : `HTTP ${im.status}`;
+        }
+        listings.push({ language: l.language, title: l.title, shortDescription: l.shortDescription,
+          fullDescription: l.fullDescription, video: l.video || null, images });
+      }
+      const out = { generatedAt: new Date().toISOString(), package: PKG,
+        defaultLanguage: det.ok ? det.data.defaultLanguage : null, contactEmail: det.ok ? det.data.contactEmail : null, listings };
+      fs.writeFileSync('play-listing.json', JSON.stringify(out, null, 2));
+      summary(['## Play listing', ...listings.map(l => `- ${l.language}: "${l.title}" | short: "${l.shortDescription}" | full: ${l.fullDescription.length} chars | phone shots: ${Array.isArray(l.images.phoneScreenshots) ? l.images.phoneScreenshots.length : l.images.phoneScreenshots} | video: ${l.video ? 'yes' : 'no'}`)]);
+      console.log('PLAY_LISTING_JSON ' + JSON.stringify(out));
+    } finally { await api(token, 'DELETE', `${EDITS}/${id}`); }
+    return;
+  }
+
+  if (MODE === 'listing-update') {
+    let L; try { L = JSON.parse(process.env.LISTING || ''); } catch (e) { die('LISTING is not valid JSON'); }
+    const lang = L.language || 'en-US';
+    const patch = {};
+    if (L.title != null) { if (L.title.length > 30) die(`title is ${L.title.length} chars > 30`); patch.title = L.title; }
+    if (L.shortDescription != null) { if (L.shortDescription.length > 80) die(`shortDescription is ${L.shortDescription.length} chars > 80`); patch.shortDescription = L.shortDescription; }
+    if (L.fullDescription != null) { if (L.fullDescription.length > 4000) die(`fullDescription is ${L.fullDescription.length} chars > 4000`); patch.fullDescription = L.fullDescription; }
+    if (!Object.keys(patch).length) die('LISTING has no title, shortDescription or fullDescription');
+    const e = await api(token, 'POST', EDITS, {});
+    if (!e.ok) die(`edits.insert HTTP ${e.status}: ${JSON.stringify(e.data).slice(0, 300)}`);
+    const id = e.data.id;
+    const p = await api(token, 'PATCH', `${EDITS}/${id}/listings/${lang}`, patch);
+    if (!p.ok) { await api(token, 'DELETE', `${EDITS}/${id}`); die(`listings.patch HTTP ${p.status}: ${JSON.stringify(p.data).slice(0, 300)}`); }
+    const c = await api(token, 'POST', `${EDITS}/${id}:commit`);
+    if (!c.ok) { await api(token, 'DELETE', `${EDITS}/${id}`); die(`edits.commit HTTP ${c.status}: ${JSON.stringify(c.data).slice(0, 300)}`); }
+    summary(['## Play listing updated', `- ${lang}: ${Object.keys(patch).join(', ')} committed (edit ${id}); Google reviews it before it goes live`]);
+    return;
   }
 
   die('unknown MODE ' + MODE);

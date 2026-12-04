@@ -8,12 +8,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'report = reviews + vitals; reply = post replies'
+        description: 'report = reviews + vitals; reply = post replies; listing = read store listing; listing-update = patch it (owner yes only)'
         type: choice
-        options: [report, reply]
+        options: [report, reply, listing, listing-update]
         default: report
       replies:
         description: 'reply mode only: JSON [{"reviewId":"...","text":"..."}]'
+        type: string
+        default: ''
+      listing:
+        description: 'listing-update only: JSON {"language":"en-US","title":"...","shortDescription":"...","fullDescription":"..."}'
         type: string
         default: ''
 
@@ -34,6 +38,7 @@ jobs:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           MODE: ${{ inputs.mode }}
           REPLIES: ${{ inputs.replies }}
+          LISTING: ${{ inputs.listing }}
         run: node tools/play-console.js
       - name: Upload report
         if: ${{ inputs.mode == 'report' && always() }}
@@ -41,4 +46,11 @@ jobs:
         with:
           name: play-report
           path: play-report.json
+          if-no-files-found: ignore
+      - name: Upload listing
+        if: ${{ inputs.mode == 'listing' && always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: play-listing
+          path: play-listing.json
           if-no-files-found: ignore
