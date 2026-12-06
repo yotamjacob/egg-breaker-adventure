@@ -1,4 +1,5 @@
 # Learnings (one line each, newest first; prune lines that stop being true)
+- 2026-12-06 Bluesky: app password works for login and image blobs; VIDEO uploads (video.bsky.app) return 401 unconfirmed_email until the account email is verified. X bot page now hits GitHub runners most of the time; never disguise the browser to evade it.
 - 2026-12-06 YT_COOKIES (saved 2026-11-29) expired after 7 days: Studio asked to sign in again on the Sun slot. Owner refreshed with save-login.js youtube (41 cookies). If it dies again within ~2 weeks, Google is killing the runner session: find a sturdier upload route instead of weekly re-logins.
 - 2026-12-04 Ads writes work through COMPOSIO_PROXY_EXECUTE POST v23/customers/2415992841/ads:mutate (updateMask app_ad.headlines, send the full list). Play screenshots: deleteall + upload in order in one edit (play-console.js screenshots), so a failed upload never leaves a half carousel.
 - 2026-12-04 Play API listing: edits.insert/get/listings work with view permission, but edits.commit needs the service account's Play permission "Edit store listing, pricing and distribution" (403 otherwise). Commit only after the owner's yes.
