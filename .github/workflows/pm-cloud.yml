@@ -7,7 +7,7 @@ name: PM cloud
 #
 #   monday    Mon 07:02 Israel  agents/routine-monday.txt   health, analytics, review replies, report mail
 #   thursday  Thu 08:02 Israel  agents/routine-thursday.txt SEO fix, X drafts, clips, report mail
-#   xpost     Tue+Fri 16:02     agents/routine-x-cloud.txt  one X post (tools/x-post.js, X_COOKIES)
+#   xpost     Tue+Fri 16:02     agents/routine-x-cloud.txt  one X post (tools/x-post.js, X_COOKIES) + one Bluesky post (tools/bsky-post.js)
 #   youtube   Sun+Wed 17:02     agents/routine-youtube.txt  one Short via Studio (tools/yt-upload.js, YT_COOKIES)
 #
 # WHO STARTS IT: GitHub's own cron is NOT reliable in this repo. In Nov 2026 every
@@ -63,7 +63,8 @@ jobs:
           D=$(TZ=Asia/Jerusalem date +%F)
           DOW=$(TZ=Asia/Jerusalem date +%u)          # 1=Mon ... 7=Sun
           H=$((10#$(TZ=Asia/Jerusalem date +%H)))
-          tried() { grep -q "^$D $1 " agents/cloud-runs.log 2>/dev/null; }
+          # Tried = an ok/fail line today, or 3 "retry" lines (xpost after an X bot page).
+          tried() { grep -qE "^$D $1 (ok|fail) " agents/cloud-runs.log 2>/dev/null || [ "$(grep -cE "^$D $1 retry " agents/cloud-runs.log 2>/dev/null)" -ge 3 ]; }
           T=""
           if [ "$INPUT" = auto ]; then
             # Due rules (Israel time). Order = priority when several are due.
@@ -111,6 +112,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           X_COOKIES: ${{ secrets.X_COOKIES }}
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           PM_TASK: ${{ steps.pick.outputs.task }}
         run: |
           case "$PM_TASK" in
@@ -122,6 +124,7 @@ jobs:
               # Posts nothing: logins from the cloud + Claude/Composio reachability.
               node tools/x-post.js check || echo "X CHECK FAILED"
               node tools/yt-upload.js check || echo "YOUTUBE CHECK FAILED"
+              node tools/bsky-post.js check || echo "BLUESKY CHECK FAILED"
               claude -p "Health check only, change nothing, send nothing. Call COMPOSIO_MANAGE_CONNECTIONS with action list for the toolkits gmail and google_search_console and reply with one line per account: toolkit, id, status. Nothing else." \
                 --mcp-config "$RUNNER_TEMP/mcp.json" --model claude-sonnet-5-5 --dangerously-skip-permissions --output-format text
               exit 0 ;;
@@ -134,6 +137,8 @@ jobs:
         if: always() && steps.pick.outputs.go == 'true' && steps.pick.outputs.task != 'check'
         run: |
           R=$([ "${{ steps.claude.outcome }}" = success ] && echo ok || echo fail)
+          # X bot page on the runner: let the clock try again next hour (max 3, see Pick).
+          if [ "$R" = ok ] && grep -q "XPOST_RETRY" "$RUNNER_TEMP/claude.txt" 2>/dev/null; then R=retry; fi
           git stash -q -u || true
           git pull -q --rebase origin main || true
           echo "${{ steps.pick.outputs.day }} ${{ steps.pick.outputs.task }} $R $(date -u +%H:%MZ) ${{ github.run_id }}" >> agents/cloud-runs.log

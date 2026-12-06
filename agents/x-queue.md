@@ -1,8 +1,11 @@
 # X post queue for @EggSmashAdv
 
-Drafted by the Thursday task. Since 2026-11-29 the Desktop task egg-smash-x-post (agents/routine-x-local.txt)
+Drafted by the Thursday task. Since 2026-11-29 the pm-cloud xpost task (agents/routine-x-cloud.txt)
 posts the FIRST `status: queued` entry in file order every Tue and Fri 16:00 Israel through Claude in Chrome, then sets it
-to `status: posted` with date and URL. Never edit a posted entry.
+to `status: posted` with date and URL. Never edit a posted entry's text.
+Since 2026-12-06 the same task also posts to Bluesky (tools/bsky-post.js): the first entry in file order
+with no `bsky:` line, then adds `bsky: <url>` above its `text: |`. Keep hashtags generic; the X link's
+utm_source=x is switched to bluesky automatically.
 Media: `media:` is a path served by the site: shots/*.png images or clips/*.mp4 videos
 (made by tools/capture-clips.js: smash, combo, theegg).
 Strategy and format mix: agents/x-strategy.md. Cadence lives here: the Thursday pass queues 2 drafts a week in weeks 1-2, 3 in week 3, 4 in
