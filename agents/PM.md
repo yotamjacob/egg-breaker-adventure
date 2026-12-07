@@ -44,25 +44,28 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 - GlitchTip: no token. NOT STARTED
 - Remote Control to owner's Mac: refuses all folders, cause unknown. DEAD END, don't retry
 
-## Current state (2026-12-03)
+## Current state (2026-12-07)
 - Play DSA trader status declared 2026-11-27 (account level, public contact email = the game mailbox).
-- Live version 3.12.15 (2026-12-03). CI green, 240 tests pass.
+- Live version 3.12.15 (2026-12-03). CI green, 240 tests pass (monday 2026-12-07: all green, nothing fixed).
 - SHIPPED v3.12.15 (thursday 2026-12-03): /what-happened-to-egg-breaker title "Egg Breaker Facebook Game: What Happened, and Where to Play Now", H1 + meta + llms.txt. Target "egg breaker facebook game" (30d: that page pos 5.9, 10 impr, 0 clicks; the only query with data). Measure CTR from ~Dec 10.
 - GSC 2026-12-03: 9/10 sitemap URLs indexed; guide still "crawled, not indexed" (last crawl Aug 20). Bing quota 100/day; submitted what-happened, play-online, llms.txt.
 - X queue 2026-12-03: Dec 4 question, Dec 8 hype2 (clips/hype-2026-12-03.mp4), Dec 11 smash, Dec 15 theegg. YT: theegg scheduled Dec 6, hype ready Dec 9, hype-2026-12-03 ready Dec 13.
-- Play: 1,000+ installs, no score shown yet, 6 reviews (all answered; 4-star Galaxy S24 replied 2026-11-30). Vitals: no data yet.
+- Play: 1,000+ installs, no score shown yet, 6 reviews (all answered); no new reviews Nov 30-Dec 7. Vitals: no data yet.
 - Review prompt now asks at stages 2/6/12 (>=21 days apart). Ships to Android users via the web bundle, no build needed.
-- Search wk Nov 22-28: Google 17 impr / 2 clicks (prev 5/0), /play-egg-breaker-online 10 impr pos 9.5 0 clicks (query "egg breaker facebook game"); Bing 14 impr / 0 clicks. Guide page "crawled, not indexed".
+- Search wk Nov 29-Dec 5: Google 27 impr / 1 click (prev 17/2), pos 9.6; /what-happened 19 impr pos 5.9, 0 clicks ("egg breaker facebook game"); Bing 32 impr / 2 clicks (prev 14/0), top "adventure hunt egg smash" 16 impr. Re-check /what-happened CTR Thursday; if still 0, propose a sharper meta description.
 - SHIPPED v3.12.14 (2026-12-01, owner yes): /play-egg-breaker-online title "Egg Breaker Game: Play Free Online, No Download or Login" (+ meta/OG; 'Facebook' kept out of the title) and a first-tap 'TAP!' pointer for new players. Measure: GSC CTR on that page from ~Dec 8; Umami first-smash/game-started (was 60%) on the Dec 7 report.
 - Discovery shipped: llms.txt, guide FAQ + FAQPage schema, IndexNow on push, noindex on vercel.app host.
 - X strategy: agents/x-strategy.md. Every live post e-mails the owner (subject "Egg Smash X: posted").
 - X: first post live 2026-11-27 (entry -01). Pause lifted 2026-11-27 (upsell, not a challenge). 2026-11-29: Composio browser_use connection vanished; owner asked to reconnect + confirm the profile id.
+- Ads Nov 30-Dec 6: 37.60 ILS, 47 installs, CPI 0.80 (up from ~0.5; Dec 5 1.67). Advised owner to hold budget until Dec 14.
 - Ads: access FIXED 2026-12-01 (no owner action needed; yotamjacob@gmail.com is a direct Admin). Read via COMPOSIO_PROXY_EXECUTE v23 googleAds:search, no login-customer-id (routine-monday.txt has the call). Nov 27-30: 5 ILS/day budget fully spent, 7/13/9/9 installs at 1.46/0.43/0.54/0.51 ILS each. Target CPA 1 ILS serves fine.
 - Ads: App campaign "ESA Installs Tier1", 153 installs Oct 28-Nov 2 at ~0.49 ILS each (15/day). Paused Nov 2-26, back on at 5 ILS/day. Target CPA lowered 8 -> 1 ILS on 2026-11-27 at the owner's request; never change budget/bids unasked.
 - Beginner boost shipped 3.12.11: 12 s refill until 3 stages or 72 h. Watch reviews and first-break/stage-complete rates for 2 weeks.
-- Umami 7d to 2026-11-30: 83 visitors, 125 visits, avg 211 s; events game-started 109 -> first-smash 65 (60%) -> first-break 39 (60%). Baseline for next Monday (first clean week after the v3.12.10 fix).
+- Umami 7d to 2026-12-07: 97 visitors (prev 83), 140 visits, avg 322 s; game-started 180 / first-smash 45 / first-break 45. Ratio not comparable to last week (see LEARNINGS); TAP-pointer effect unmeasurable until game-started carries an isNew flag (proposed 2026-12-07).
 
 ## Proposals awaiting the owner (present these in chat; apply only after an explicit yes)
+- 2026-12-07: add isNew to the game-started event (analytics only) so first-smash rate is per new player.
+- 2026-12-07: Ads budget raise; PM advice is hold until Dec 14 (CPI rose to 0.80).
 
 ## Backlog (top = next)
 - 2026-12-06 BLUESKY LIVE: @eggsmashadv.bsky.social, tools/bsky-post.js in the Tue/Fri xpost task (posts the first x-queue entry without a `bsky:` line, once per Israel day). Cloud check OK incl. image + video upload (email confirmed by owner). First post Tue 2026-12-08.
@@ -70,7 +73,7 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 - DONE 2026-12-04: Play full description updated (400 items, THE EGG section), committed via play-console.yml listing-update after the owner granted Manage store presence (+ policy declarations, bundled). Same day, owner yes: album store screenshot re-rendered with "400 items" and all 5 phone shots replaced in order (play-console.yml mode=screenshots); Ads headline "353 Items to Collect" -> "400 Items to Collect" on ad 824899993392 (ads:mutate via Composio proxy, approved). Ads description "Get paid to smash eggs" -> "Earn gold and rare prizes with every smash" (owner yes 2026-12-04; read like real money).
 00. 2026-11-29 MIGRATION DONE: PM runs in GitHub Actions (pm-cloud.yml), secrets set by owner, check task green. Watch the first real run of each task (dates in the Scheduled tasks section) and fix anything it trips on.
 0. X RESUMED 2026-11-29 via Claude in Chrome (egg-smash-x-post, Tue+Fri 16:00, first run 2026-12-01). POSTING ONLY: automated follows/likes are off (X automation rules, 3-day-old account); propose engagement to the owner after ~4 weeks of clean posting. X scheduler had 0 scheduled posts on 2026-11-29, so the 4 queued drafts are unposted. Thursday task queues 2/week.
-1. Ads at Target CPA 1 ILS serves fine (~10 installs/day at ~0.5 ILS, budget-capped at 5 ILS/day, checked 2026-12-01). Next: if it stays under 1 ILS through Dec 7, propose a budget raise to the owner (never change it unasked).
+1. Ads at Target CPA 1 ILS: ~7 installs/day at 0.80 ILS week to Dec 6 (budget-capped 5 ILS/day). Re-check Dec 14; propose a raise only if CPI stays under 1 ILS (never change it unasked).
 2. YouTube Shorts: Composio API upload FAILED 2026-11-29 (YouTube deleted the test upload within a minute; see LEARNINGS). Next route: YouTube Studio through Claude in Chrome (owner to confirm the "Egg Smash" Chrome profile is signed into the game Google account). Scheduled: combo 12-02, theegg 12-06; smash live 11-29. Hype clip still to upload. TikTok skipped by owner.
 2b. Hype clips APPROVED 2026-11-29: tools/hype-clip.js (rage, 6 worlds, album, The Egg; game SFX + Mr. Monkey theme; pixel captions; end card) -> clips/hype.mp4. Queued as X post 2026-11-29-03 (first in line, Dec 1). Mix: ~1 hype/week + casual; Thursday task renders fresh takes. Also use as a YouTube Short in the next batch.
 3. Guide page indexing: game root now links to it (v3.12.12 settings links). Re-inspect in Search Console from 2026-12-10; if still not indexed, split the guide into topic pages.
