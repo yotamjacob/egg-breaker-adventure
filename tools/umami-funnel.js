@@ -102,6 +102,21 @@ const val = o => (o && typeof o === 'object' ? o.value : o) || 0;
   console.log(`    first-smash    ${String(smash).padStart(6)}   ${pct(smash, started)} of started`);
   console.log(`    first-break    ${String(brk).padStart(6)}   ${pct(brk, smash)} of smashers`);
 
+  // v3.12.16: game-started carries newPlayer (yes = never smashed). New-player
+  // activation = first-smash / game-started where newPlayer=yes.
+  let newStarts = null;
+  for (const q of [{ eventName: 'game-started', propertyName: 'newPlayer' }, { event: 'game-started', propertyName: 'newPlayer' }]) {
+    try {
+      const rows = await api('/event-data/values', { startAt, endAt, ...q });
+      const yes = (rows || []).find(r => String(r.value) === 'yes');
+      newStarts = yes ? (yes.total ?? yes.y ?? 0) : 0;
+      break;
+    } catch (e) { newStarts = 'n/a (' + e.message.slice(0, 60) + ')'; }
+  }
+  console.log('\n  NEW PLAYERS (game-started newPlayer=yes, data from v3.12.16, 2026-12-08)');
+  console.log(`    new-player starts ${String(newStarts).padStart(6)}`);
+  if (typeof newStarts === 'number') console.log(`    first-smash rate  ${pct(smash, newStarts)} (first-smash fires only for new players)`);
+
   const others = Object.entries(n)
     .filter(([k]) => !['game-started', 'first-smash', 'first-break'].includes(k))
     .sort((a, b) => b[1] - a[1]);

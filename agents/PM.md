@@ -46,7 +46,7 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 
 ## Current state (2026-12-07)
 - Play DSA trader status declared 2026-11-27 (account level, public contact email = the game mailbox).
-- Live version 3.12.15 (2026-12-03). CI green, 240 tests pass (monday 2026-12-07: all green, nothing fixed).
+- Live version 3.12.16 (2026-12-08: game-started carries newPlayer yes/no, owner yes). Was 3.12.15 (2026-12-03). CI green, 240 tests pass (monday 2026-12-07: all green, nothing fixed).
 - SHIPPED v3.12.15 (thursday 2026-12-03): /what-happened-to-egg-breaker title "Egg Breaker Facebook Game: What Happened, and Where to Play Now", H1 + meta + llms.txt. Target "egg breaker facebook game" (30d: that page pos 5.9, 10 impr, 0 clicks; the only query with data). Measure CTR from ~Dec 10.
 - GSC 2026-12-03: 9/10 sitemap URLs indexed; guide still "crawled, not indexed" (last crawl Aug 20). Bing quota 100/day; submitted what-happened, play-online, llms.txt.
 - X queue 2026-12-03: Dec 4 question, Dec 8 hype2 (clips/hype-2026-12-03.mp4), Dec 11 smash, Dec 15 theegg. YT: theegg scheduled Dec 6, hype ready Dec 9, hype-2026-12-03 ready Dec 13.
@@ -61,10 +61,9 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 - Ads: access FIXED 2026-12-01 (no owner action needed; yotamjacob@gmail.com is a direct Admin). Read via COMPOSIO_PROXY_EXECUTE v23 googleAds:search, no login-customer-id (routine-monday.txt has the call). Nov 27-30: 5 ILS/day budget fully spent, 7/13/9/9 installs at 1.46/0.43/0.54/0.51 ILS each. Target CPA 1 ILS serves fine.
 - Ads: App campaign "ESA Installs Tier1", 153 installs Oct 28-Nov 2 at ~0.49 ILS each (15/day). Paused Nov 2-26, back on at 5 ILS/day. Target CPA lowered 8 -> 1 ILS on 2026-11-27 at the owner's request; never change budget/bids unasked.
 - Beginner boost shipped 3.12.11: 12 s refill until 3 stages or 72 h. Watch reviews and first-break/stage-complete rates for 2 weeks.
-- Umami 7d to 2026-12-07: 97 visitors (prev 83), 140 visits, avg 322 s; game-started 180 / first-smash 45 / first-break 45. Ratio not comparable to last week (see LEARNINGS); TAP-pointer effect unmeasurable until game-started carries an isNew flag (proposed 2026-12-07).
+- Umami 7d to 2026-12-07: 97 visitors (prev 83), 140 visits, avg 322 s; game-started 180 / first-smash 45 / first-break 45. Ratio not comparable to last week (see LEARNINGS); TAP-pointer effect: measurable from the week of 2026-12-08 (newPlayer flag, umami-funnel NEW PLAYERS line); first real number on the Dec 14 Monday report.
 
 ## Proposals awaiting the owner (present these in chat; apply only after an explicit yes)
-- 2026-12-07: add isNew to the game-started event (analytics only) so first-smash rate is per new player.
 - 2026-12-07: Ads budget raise; PM advice is hold until Dec 14 (CPI rose to 0.80).
 
 ## Backlog (top = next)
