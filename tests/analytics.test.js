@@ -51,3 +51,22 @@ test('first-smash flag is persisted (in DEFAULT_STATE) and used by smash.js', ()
   assert.match(smash, /!G\.firstSmashAt/);
   assert.doesNotMatch(smash, /G\._firstSmashAt/);
 });
+
+test('game-started carries newPlayer, matching the first-smash rule', () => {
+  const ana = fs.readFileSync(path.join(ROOT, 'analytics.js'), 'utf8');
+  assert.match(ana, /newPlayer:\s*_isNewPlayer\(\)/);
+  const sandbox = { window: {}, console, setInterval, clearInterval, setTimeout, clearTimeout };
+  sandbox.window.window = sandbox.window;
+  vm.createContext(sandbox);
+  vm.runInContext(ana + '\nthis.isNew = _isNewPlayer;', sandbox);
+  const cases = [
+    [{ firstSmashAt: 0, totalEggs: 0, totalEmpties: 0 }, true],
+    [{ firstSmashAt: 0, totalEggs: 0, totalEmpties: 2 }, false],
+    [{ firstSmashAt: 1, totalEggs: 0, totalEmpties: 0 }, false],
+    [{ firstSmashAt: 0, totalEggs: 5, totalEmpties: 0 }, false],
+  ];
+  for (const [g, want] of cases) {
+    vm.runInContext('var G = ' + JSON.stringify(g) + ';', sandbox);
+    assert.strictEqual(sandbox.isNew(), want, JSON.stringify(g));
+  }
+});

@@ -7,7 +7,7 @@
 //  must never be able to break play.
 //
 //  Events emitted here:
-//    game-started      once per page load, carries traffic source
+//    game-started      once per page load, carries traffic source and newPlayer (yes = never smashed)
 //    play-store-click  any outbound click to the Play listing
 //    share-click       player opened the share sheet / copied a link
 //    share-completed   share actually went through
@@ -235,9 +235,18 @@ function trackGameStarted() {
     platform:     _platform(),
     firstSource:  first ? first.source : src.source,
     returning:    (G && G.totalEggs > 0) ? 'yes' : 'no',
+    // v3.12.16: 'yes' = has never smashed an egg, the exact group that sees the
+    // first-tap pointer (render.js showFirstTapHint). first-smash / game-started
+    // filtered to newPlayer=yes is the activation rate that pointer should move.
+    newPlayer:    _isNewPlayer() ? 'yes' : 'no',
     daysSinceFirstPlay: _daysSinceFirstPlay(),
   });
   metaTrack('GameStarted', { returning: (G && G.totalEggs > 0) ? 'yes' : 'no' });
+}
+
+/** True until the player's first ever smash (same rule as smash.js first-smash). */
+function _isNewPlayer() {
+  try { return !!G && !G.firstSmashAt && !G.totalEggs && !G.totalEmpties; } catch (e) { return false; }
 }
 
 /** Whole days since G.firstPlayDate (YYYY-MM-DD); undefined when unknown. */
