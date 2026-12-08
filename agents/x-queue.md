@@ -19,6 +19,7 @@ status: posted
 posted: 2026-11-27
 url: https://x.com/EggSmashAdv/status/2126233451485422063
 media: shots/play.png
+bsky: https://bsky.app/profile/eggsmashadv.bsky.social/post/3n45zds3fsz2l
 text: |
   New here. We make a tiny game where you smash eggs with a hammer and collect what falls out.
   No ads, no timers you have to pay to skip. Browser or Android, your pick.
