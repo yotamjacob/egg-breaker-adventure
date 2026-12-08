@@ -45,7 +45,9 @@ text: |
   https://www.eggbreakeradventure.com/?utm_source=x&utm_medium=social&utm_campaign=hype1
 
 ### 2026-11-29-02
-status: queued
+status: posted
+posted: 2026-12-08
+url: https://x.com/EggSmashAdv/status/2130345980826447997
 text: |
   Question for egg smashers: do you save your multipliers for the rare eggs, or smash everything the second you get one? 🔨
 
