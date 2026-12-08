@@ -6,9 +6,9 @@ owner's Mac (Claude Desktop); there are no server-side memory notes any more: th
 
 ## Mandate (owner, 2026-11-26)
 - Claude = PM. Goals: discoverability + higher Play score. Revenue not a goal.
-- Merge to main allowed when tests + CI are green. Gameplay/economy/UI changes: propose by e-mail first.
+- Merge to main allowed when tests + CI are green. Gameplay/economy/UI changes: propose in chat first (no e-mail since 2026-12-08; agents/inbox.md + egg-smash-inbox).
 - Android build: owner builds on the Mac, max once a week, on request.
-- Reports to yotamjacob@gmail.com, from the game mailbox. Every reply ends "Current version: X.Y.Z". Never burn the usage limit; pause and e-mail if close.
+- Reports go to the owner's Claude chat, never e-mail (owner 2026-12-08): cloud runs append to agents/inbox.md, the Desktop task egg-smash-inbox posts them. Every reply ends "Current version: X.Y.Z". Never burn the usage limit; pause and report if close.
 - Blocked by missing access: tell the owner the exact switch to grant it, not a manual chore.
 - Owner prefers step-by-step, one step per message, and ready-to-paste Claude Desktop prompts for browser chores.
 - Free only. No paid APIs (X API rejected 2026-11-27).
@@ -32,7 +32,7 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 
 ## Access map (Composio: always pass the account id; game properties only)
 - GitHub: personal account only. GIT_ASKPASS=.git/askpass.sh (untracked; prints `gh auth token --user yotamjacob`), GH_TOKEN="$(gh auth token --user yotamjacob)". The active gh login and ssh key are the owner's WORK account: never use them here. OK
-- Gmail (game mailbox, sends reports, reads X codes): gmail_teng-teston. OK 2026-11-29
+- Gmail (game mailbox; no longer sends reports since 2026-12-08): gmail_teng-teston. OK 2026-11-29
 - YouTube channel UCdA6msDaRQkqxuHLCWwUXnQ: youtube_crone-longly. OK 2026-11-29
 - Search Console sc-domain:eggbreakeradventure.com: google_search_console_aporia-lamina (shared login, owner-approved, read the game property only). OK
 - Bing https://eggbreakeradventure.com/: bing_webmaster_tools_ondy-scrank (same rule). OK
@@ -55,7 +55,7 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 - Search wk Nov 29-Dec 5: Google 27 impr / 1 click (prev 17/2), pos 9.6; /what-happened 19 impr pos 5.9, 0 clicks ("egg breaker facebook game"); Bing 32 impr / 2 clicks (prev 14/0), top "adventure hunt egg smash" 16 impr. Re-check /what-happened CTR Thursday; if still 0, propose a sharper meta description.
 - SHIPPED v3.12.14 (2026-12-01, owner yes): /play-egg-breaker-online title "Egg Breaker Game: Play Free Online, No Download or Login" (+ meta/OG; 'Facebook' kept out of the title) and a first-tap 'TAP!' pointer for new players. Measure: GSC CTR on that page from ~Dec 8; Umami first-smash/game-started (was 60%) on the Dec 7 report.
 - Discovery shipped: llms.txt, guide FAQ + FAQPage schema, IndexNow on push, noindex on vercel.app host.
-- X strategy: agents/x-strategy.md. Every live post e-mails the owner (subject "Egg Smash X: posted").
+- X strategy: agents/x-strategy.md. Reports go to agents/inbox.md, posted in the owner's chat by the Desktop task egg-smash-inbox (no e-mail since 2026-12-08).
 - X: first post live 2026-11-27 (entry -01). Pause lifted 2026-11-27 (upsell, not a challenge). 2026-11-29: Composio browser_use connection vanished; owner asked to reconnect + confirm the profile id.
 - Ads Nov 30-Dec 6: 37.60 ILS, 47 installs, CPI 0.80 (up from ~0.5; Dec 5 1.67). Advised owner to hold budget until Dec 14.
 - Ads: access FIXED 2026-12-01 (no owner action needed; yotamjacob@gmail.com is a direct Admin). Read via COMPOSIO_PROXY_EXECUTE v23 googleAds:search, no login-customer-id (routine-monday.txt has the call). Nov 27-30: 5 ILS/day budget fully spent, 7/13/9/9 installs at 1.46/0.43/0.54/0.51 ILS each. Target CPA 1 ILS serves fine.
