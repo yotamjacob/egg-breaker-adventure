@@ -23,7 +23,7 @@ YouTube Studio with saved logins (secrets X_COOKIES, YT_COOKIES from `node tools
 | monday | Mon from 07:02 | agents/routine-monday.txt |
 | thursday | Thu from 08:02 | agents/routine-thursday.txt |
 | xpost | Tue + Fri 16:02-22:59 | agents/routine-x-cloud.txt (tools/x-post.js) |
-| youtube | Sun + Wed 17:02-22:59 | agents/routine-youtube.txt (tools/yt-upload.js) |
+| youtube | Sun + Wed 17:00, ON THE MAC since 2026-12-09 | Desktop task egg-smash-youtube: agents/routine-youtube-mac.txt (tools/yt-upload-mac.js). Cloud task youtube = manual only |
 CLOCK (2026-11-30): GitHub cron here runs 8-12 h late or not at all, so the real trigger is .github/workflows/pm-clock.yml: a self-renewing run (~5h45m each, then dispatches the next) that dispatches pm-cloud task=auto at :02 Israel of every hour a task can be due. No PAT, no outside service; its own cron (every 3 h, late) restarts a broken chain. task=auto runs the first due task not yet tried today; each task is tried once per Israel day (cloud-runs.log gets ok|fail). GitHub crons (5 a day, task=auto) stay as a backup. If runs stop: Actions > PM clock should always show one run in progress; if not, Run workflow on it.
 Manual run: Actions > PM cloud > Run workflow (task, force). Task `check` posts nothing: X + YouTube logins and Claude/Composio (all OK 2026-11-29 18:55 UTC). First real runs: monday 2026-11-30, xpost 2026-12-01 (hype clip), thursday 2026-12-03, youtube 2026-12-09 (hype Short). Claude-cloud routines on claude.ai can't be used (network
 blocks YouTube Studio, Composio, the site; can't push to this repo; see LEARNINGS).

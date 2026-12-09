@@ -9,9 +9,10 @@ Schedule: Sun + Wed 17:00 Asia/Jerusalem. Same description/tags/category on ever
 category 20 (Gaming), tags [egg smash, egg breaker, idle game, casual game, pixel art, indie game, mobile game],
 description = the one on vHPOUhphMuM (read it with GET videos?part=snippet). Not made for kids.
 
-Cloud route (since 2026-11-29): GitHub Actions workflow pm-cloud.yml, task `youtube`, runs Sun + Wed 17:00 Israel and
-uploads the FIRST row with status `ready` through YouTube Studio (tools/yt-upload.js, YT_COOKIES secret), publishing it
-Public at that moment. Rows already scheduled inside Studio keep status `scheduled` until oEmbed shows them public.
+Mac route (since 2026-12-09): Claude Desktop task egg-smash-youtube on the owner's Mac runs Sun + Wed 17:00 Israel
+(agents/routine-youtube-mac.txt) and uploads the FIRST row with status `ready` through YouTube Studio in a visible Chrome
+(tools/yt-upload-mac.js, profile ~/.egg-smash/yt-chrome-profile), publishing it Public at that moment. The cloud route
+(pm-cloud task `youtube`, tools/yt-upload.js, YT_COOKIES) is manual only: Studio blocks runner uploads at "Verify it's you". Rows already scheduled inside Studio keep status `scheduled` until oEmbed shows them public.
 To queue a Short: add a table row with the clip path, title, slot date + 17:00, a dash for the URL and status ready
 (the clip must be committed to main). A ready row is uploaded only on or after its date.
 

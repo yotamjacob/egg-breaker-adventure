@@ -8,7 +8,8 @@ name: PM cloud
 #   monday    Mon 07:02 Israel  agents/routine-monday.txt   health, analytics, review replies, report mail
 #   thursday  Thu 08:02 Israel  agents/routine-thursday.txt SEO fix, X drafts, clips, report mail
 #   xpost     Tue+Fri 16:02     agents/routine-x-cloud.txt  one X post (tools/x-post.js, X_COOKIES) + one Bluesky post (tools/bsky-post.js)
-#   youtube   Sun+Wed 17:02     agents/routine-youtube.txt  one Short via Studio (tools/yt-upload.js, YT_COOKIES)
+#   youtube   MANUAL ONLY since 2026-12-09: Studio blocks runner uploads at "Verify it's you".
+#             Shorts now go out from the Mac (Desktop task egg-smash-youtube, tools/yt-upload-mac.js).
 #
 # WHO STARTS IT: GitHub's own cron is NOT reliable in this repo. In Nov 2026 every
 # scheduled run here (smoke tests, weekly digest, this file) fired 8-12 hours late
@@ -72,7 +73,7 @@ jobs:
             [ "$DOW" = 1 ] && [ "$H" -ge 7 ] && DUE="$DUE monday"
             [ "$DOW" = 4 ] && [ "$H" -ge 8 ] && DUE="$DUE thursday"
             case "$DOW" in 2|5) [ "$H" -ge 16 ] && [ "$H" -le 22 ] && DUE="$DUE xpost" ;; esac
-            case "$DOW" in 3|7) [ "$H" -ge 17 ] && [ "$H" -le 22 ] && DUE="$DUE youtube" ;; esac
+            # youtube: not auto-run since 2026-12-09 (Mac task egg-smash-youtube uploads instead)
             for c in $DUE; do tried "$c" || { T=$c; break; }; done
           elif [ "$INPUT" = check ] || [ "$FORCE" = true ] || ! tried "$INPUT"; then
             T=$INPUT

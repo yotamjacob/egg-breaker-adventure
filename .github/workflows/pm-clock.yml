@@ -44,7 +44,7 @@ jobs:
             DUE=no
             [ "$DOW" = 1 ] && [ "$H" -ge 7 ] && [ "$H" -le 21 ] && DUE=yes     # monday
             [ "$DOW" = 4 ] && [ "$H" -ge 8 ] && [ "$H" -le 21 ] && DUE=yes     # thursday
-            case "$DOW" in 2|5|3|7) [ "$H" -ge 16 ] && [ "$H" -le 22 ] && DUE=yes ;; esac   # xpost / youtube
+            case "$DOW" in 2|5) [ "$H" -ge 16 ] && [ "$H" -le 22 ] && DUE=yes ;; esac   # xpost (youtube moved to the Mac 2026-12-09)
             echo "$(TZ=Asia/Jerusalem date '+%F %H:%M') Israel dow=$DOW due-window=$DUE"
             if [ "$DUE" = yes ]; then
               gh workflow run pm-cloud.yml -R "$REPO" --ref main -f task=auto || echo "dispatch failed"
