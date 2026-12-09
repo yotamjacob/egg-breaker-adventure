@@ -12,10 +12,10 @@ The row stays "ready". Studio may hold an unpublished draft titled "hype" on the
 I did not try to bypass the verification.
 Queue: hype.mp4 (ready, due Dec 9) and hype-2026-12-03.mp4 (ready, Dec 13). Both slots are covered; the Thursday task should add more rows.
 Current version: 3.12.16
-<!-- reported up to here -->
 ### 2026-12-09 youtube (run 48348816418)
 needs-you:
 - [ ] Egg Smash YouTube: action needed. Second attempt today hit the same Studio "Verify it's you" block. Refresh the login: on the Mac run `node tools/save-login.js youtube` in ~/egg-breaker-adventure and sign in with the game Google account (finish any verification prompt), then re-run Actions > PM cloud > task youtube.
 Login check passes, but the upload of clips/hype.mp4 stops at the same title-box click blocked by a dialog backdrop. Nothing was published; row stays "ready". Studio may hold unpublished drafts titled "hype"; delete them.
 Queue: hype.mp4 (ready, due Dec 9) and hype-2026-12-03.mp4 (ready, Dec 13). Both slots covered; Thursday task should add more rows.
 Current version: 3.12.16
+<!-- reported up to here -->
