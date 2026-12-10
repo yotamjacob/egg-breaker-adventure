@@ -18,7 +18,6 @@ needs-you:
 Login check passes, but the upload of clips/hype.mp4 stops at the same title-box click blocked by a dialog backdrop. Nothing was published; row stays "ready". Studio may hold unpublished drafts titled "hype"; delete them.
 Queue: hype.mp4 (ready, due Dec 9) and hype-2026-12-03.mp4 (ready, Dec 13). Both slots covered; Thursday task should add more rows.
 Current version: 3.12.16
-<!-- reported up to here -->
 ### 2026-12-10 thursday (run 48484088757)
 needs-you: none
 Egg Smash weekly: discovery + social, 2026-12-10
@@ -32,3 +31,4 @@ Candidate replies: none found (no free way to search X).
 Play listing: read it, facts match the game (400 items, 7 egg types, 6 monkeys, The Egg). No new proposal this week.
 Proposals waiting: 1 (Ads budget, hold until Dec 14), ask me in chat.
 Current version: 3.12.17
+<!-- reported up to here -->
