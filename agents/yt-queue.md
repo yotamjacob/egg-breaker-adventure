@@ -35,3 +35,5 @@ DELETED the video (nrfRCbyiYgw, "Deleted video" in the uploads list) within a mi
 | clips/theegg.mp4 | A swarm of flying monkeys vs one golden egg 🐒🥚 | 2026-12-06 17:00 | https://youtube.com/shorts/XXS_GY7JpS0 | live |
 | clips/hype.mp4 | 6 monkeys, 6 worlds, 1 egg that refuses to break 🥚🔨🐒 | 2026-12-09 17:00 | https://youtube.com/shorts/FV72V22l6X0 | live |
 | clips/hype-2026-12-03.mp4 | Rage mode, 6 worlds and a whale in the album 🐳🔨 | 2026-12-13 17:00 | - | ready |
+| clips/hype-2026-12-10.mp4 | Tap. Crack. Repeat. Until the golden egg fights back 🥚🐒 | 2026-12-16 17:00 | - | ready |
+| clips/combo-2026-12-10.mp4 | Multiplier pops, gold rains, nine seconds of bliss 🔨✨ | 2026-12-20 17:00 | - | ready |
