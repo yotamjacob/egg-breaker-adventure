@@ -25,7 +25,7 @@ const PORT = 8791;
 const VIEW = { width: 360, height: 640 };
 const SCALE = 3;                               // 360x640 CSS -> 1080x1920 video
 const FONT = path.join(ROOT, 'tools/email-rating/PressStart2P.ttf');
-const MUSIC = path.join(ROOT, 'art-masters/audio/mrmonkey.mp3');
+const MUSIC = path.join(ROOT, 'art-masters/audio/' + (process.env.HYPE_MUSIC || 'wukong') + '.mp3'); // vary per take: mrmonkey, wukong, space, odin, princess, steampunk
 const OUTNAME = process.argv[2] || 'hype';
 
 const TYPES = { '.css': 'text/css', '.js': 'application/javascript', '.png': 'image/png', '.json': 'application/json',
@@ -139,7 +139,7 @@ async function tapEggs(page, ms, gap = 220) {
 
 // Beats of the edit, in order. secs = length in the final cut; speed = playback speed.
 const BEATS = [
-  { name: 'rage', secs: 3.0, speed: 1.25, caption: 'SMASH EGGS.', opts: { bigMults: true }, run: async (page, mark) => {
+  { name: 'rage', secs: 3.0, speed: 1.25, caption: 'TAP. CRACK.\\nREPEAT.', opts: { bigMults: true }, run: async (page, mark) => {
     await tab(page, 'play');
     await page.evaluate(() => { try { newRound(); } catch (e) {} });
     await page.waitForTimeout(600);
@@ -148,7 +148,7 @@ const BEATS = [
     await page.evaluate(() => { try { G.crystalBananas = 99; activateMonkeyRage(); } catch (e) {} });
     await tapEggs(page, 3200, 150);
   } },
-  { name: 'worlds', secs: 3.6, speed: 1.0, caption: '6 MONKEYS\\n6 WORLDS', opts: { allMonkeys: true }, run: async (page, mark) => {
+  { name: 'worlds', secs: 3.6, speed: 1.0, caption: 'PICK YOUR\\nMONKEY', opts: { allMonkeys: true }, run: async (page, mark) => {
     await tab(page, 'play');
     await page.waitForTimeout(400);
     mark();
@@ -159,7 +159,7 @@ const BEATS = [
       await tapEggs(page, 380, 170);
     }
   } },
-  { name: 'album', secs: 2.6, speed: 1.0, caption: '400 PRIZES\\nTO COLLECT', opts: {}, run: async (page, mark) => {
+  { name: 'album', secs: 2.6, speed: 1.0, caption: 'FILL THE\\nALBUM', opts: {}, run: async (page, mark) => {
     await tab(page, 'album');
     await page.waitForTimeout(500);
     // Flip through the first collections (fruits, jungle, sea, mountain, desert).
@@ -171,7 +171,7 @@ const BEATS = [
       await page.waitForTimeout(540);
     }
   } },
-  { name: 'theegg', secs: 3.2, speed: 1.15, caption: 'ONE EGG\\nNEVER BREAKS...', opts: { eggUnlocked: true }, run: async (page, mark) => {
+  { name: 'theegg', secs: 3.2, speed: 1.15, caption: 'THIS ONE\\nFIGHTS BACK', opts: { eggUnlocked: true }, run: async (page, mark) => {
     await tab(page, 'play');
     await page.evaluate(() => { try { const st = theEggState(); st.swarm = Math.max(st.swarm || 0, 14); openTheEgg(); } catch (e) {} });
     await page.waitForTimeout(1300);

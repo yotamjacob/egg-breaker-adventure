@@ -72,3 +72,18 @@ media: clips/theegg.mp4
 text: |
   Somewhere in the game there's a golden egg that never breaks. You get a swarm of flying monkeys. Good luck. 🐒🥚
   #pixelart #indiegame
+
+### 2026-12-10-01
+status: queued
+media: clips/hype-2026-12-10.mp4
+text: |
+  Tap. Crack. Repeat. Then a golden egg shows up and simply refuses. 🥚🔨🐒
+  Free in your browser, no ads:
+  https://www.eggbreakeradventure.com/?utm_source=x&utm_medium=social&utm_campaign=hype3
+
+### 2026-12-10-02
+status: queued
+media: shots/monkeys.png
+text: |
+  Small tip: each monkey has its own passive bonus. One finds more gold, one more items, one pulls prizes from the next egg tier up. Swap before a big smash. 🐒
+  #indiegame
