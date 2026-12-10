@@ -44,12 +44,12 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 - GlitchTip: no token. NOT STARTED
 - Remote Control to owner's Mac: refuses all folders, cause unknown. DEAD END, don't retry
 
-## Current state (2026-12-07)
+## Current state (2026-12-10)
 - Play DSA trader status declared 2026-11-27 (account level, public contact email = the game mailbox).
-- Live version 3.12.16 (2026-12-08: game-started carries newPlayer yes/no, owner yes). Was 3.12.15 (2026-12-03). CI green, 240 tests pass (monday 2026-12-07: all green, nothing fixed).
+- Live version 3.12.17 (thursday 2026-12-10: what-happened page 'How can I play Egg Breaker now?' steps + FAQ schema + sharper meta). 3.12.16 = newPlayer flag on game-started. CI green, 241 tests pass.
 - SHIPPED v3.12.15 (thursday 2026-12-03): /what-happened-to-egg-breaker title "Egg Breaker Facebook Game: What Happened, and Where to Play Now", H1 + meta + llms.txt. Target "egg breaker facebook game" (30d: that page pos 5.9, 10 impr, 0 clicks; the only query with data). Measure CTR from ~Dec 10.
-- GSC 2026-12-03: 9/10 sitemap URLs indexed; guide still "crawled, not indexed" (last crawl Aug 20). Bing quota 100/day; submitted what-happened, play-online, llms.txt.
-- X queue 2026-12-03: Dec 4 question, Dec 8 hype2 (clips/hype-2026-12-03.mp4), Dec 11 smash, Dec 15 theegg. YT: theegg scheduled Dec 6, hype ready Dec 9, hype-2026-12-03 ready Dec 13.
+- GSC 2026-12-10: 9/10 sitemap URLs indexed; guide still "crawled, not indexed" (last crawl Aug 20). GSC 30d: 'egg breaker facebook game' /what-happened 24 impr pos 6.1, 0 clicks. Bing: submitted what-happened + llms.txt Dec 10. Measure what-happened CTR from ~Dec 17.
+- X queue 2026-12-10: hype2 (Dec 11), smash, theegg, hype3 (clips/hype-2026-12-10.mp4, Wukong music), monkey tip. YT ready: Dec 13 hype-2026-12-03, Dec 16 hype-2026-12-10, Dec 20 combo-2026-12-10. hype.mp4 live Dec 9 (FV72V22l6X0).
 - Play: 1,000+ installs, no score shown yet, 6 reviews (all answered); no new reviews Nov 30-Dec 7. Vitals: no data yet.
 - Review prompt now asks at stages 2/6/12 (>=21 days apart). Ships to Android users via the web bundle, no build needed.
 - Search wk Nov 29-Dec 5: Google 27 impr / 1 click (prev 17/2), pos 9.6; /what-happened 19 impr pos 5.9, 0 clicks ("egg breaker facebook game"); Bing 32 impr / 2 clicks (prev 14/0), top "adventure hunt egg smash" 16 impr. Re-check /what-happened CTR Thursday; if still 0, propose a sharper meta description.
@@ -76,5 +76,5 @@ pm-cloud has run each task once successfully. First scheduled monday run OK 2026
 1. Ads at Target CPA 1 ILS: ~7 installs/day at 0.80 ILS week to Dec 6 (budget-capped 5 ILS/day). Re-check Dec 14; propose a raise only if CPI stays under 1 ILS (never change it unasked).
 2. YouTube Shorts: Composio API upload FAILED 2026-11-29 (YouTube deleted the test upload within a minute; see LEARNINGS). Next route: YouTube Studio through Claude in Chrome (owner to confirm the "Egg Smash" Chrome profile is signed into the game Google account). Scheduled: combo 12-02, theegg 12-06; smash live 11-29. Hype clip still to upload. TikTok skipped by owner.
 2b. Hype clips APPROVED 2026-11-29: tools/hype-clip.js (rage, 6 worlds, album, The Egg; game SFX + Mr. Monkey theme; pixel captions; end card) -> clips/hype.mp4. Queued as X post 2026-11-29-03 (first in line, Dec 1). Mix: ~1 hype/week + casual; Thursday task renders fresh takes. Also use as a YouTube Short in the next batch.
-3. Guide page indexing: game root now links to it (v3.12.12 settings links). Re-inspect in Search Console from 2026-12-10; if still not indexed, split the guide into topic pages.
+3. Guide page indexing: still not indexed on 2026-12-10 (last crawl Aug 20). Next Thursday (Dec 17): split it into topic pages (this month's one new page; add to SITEMAP_PAGES, Keep reading, llms.txt).
 - SECURITY 2026-12-01: keystore password removed from public CLAUDE.md (still in git history). Owner changed the X password 2026-12-01; cloud X session (X_COOKIES) still valid after it (check run 46683205278). Optional cleanup: rotate the keystore password (keytool -storepasswd / -keypasswd).
