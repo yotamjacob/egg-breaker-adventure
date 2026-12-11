@@ -32,3 +32,12 @@ Play listing: read it, facts match the game (400 items, 7 egg types, 6 monkeys, 
 Proposals waiting: 1 (Ads budget, hold until Dec 14), ask me in chat.
 Current version: 3.12.17
 <!-- reported up to here -->
+### 2026-12-11 xpost (run 48798012905)
+needs-you: none
+Egg Smash X: posted
+X text: Rage mode on, multipliers stacked, a whale in the album and a golden egg that just laughs at us. (hype clip, entry 2026-12-03-01)
+https://x.com/EggSmashAdv/status/2131389601671758262
+Bluesky: posted entry 2026-11-27-02 (album shot): 400 items. 59 stages. 6 monkeys with opinions about your hammer technique.
+https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4fkppacrs2c
+X queue: 4 entries left after this post.
+Current version: 3.12.17

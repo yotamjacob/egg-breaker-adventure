@@ -30,6 +30,7 @@ status: posted
 posted: 2026-11-29
 url: https://x.com/EggSmashAdv/status/2127093522851618824
 media: shots/album.png
+bsky: https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4fkppacrs2c
 text: |
   400 items. 59 stages. 6 monkeys with opinions about your hammer technique.
   The album does not fill itself, but the monkeys help a little.
