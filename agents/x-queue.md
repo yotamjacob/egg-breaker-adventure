@@ -52,7 +52,9 @@ text: |
   Question for egg smashers: do you save your multipliers for the rare eggs, or smash everything the second you get one? 🔨
 
 ### 2026-12-03-01
-status: queued
+status: posted
+posted: 2026-12-11
+url: https://x.com/EggSmashAdv/status/2131389601671758262
 media: clips/hype-2026-12-03.mp4
 text: |
   Rage mode on, multipliers stacked, a whale in the album and a golden egg that just laughs at us. 🔨🐒🥚
