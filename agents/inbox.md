@@ -31,7 +31,6 @@ Candidate replies: none found (no free way to search X).
 Play listing: read it, facts match the game (400 items, 7 egg types, 6 monkeys, The Egg). No new proposal this week.
 Proposals waiting: 1 (Ads budget, hold until Dec 14), ask me in chat.
 Current version: 3.12.17
-<!-- reported up to here -->
 ### 2026-12-11 xpost (run 48798012905)
 needs-you: none
 Egg Smash X: posted
@@ -41,3 +40,4 @@ Bluesky: posted entry 2026-11-27-02 (album shot): 400 items. 59 stages. 6 monkey
 https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4fkppacrs2c
 X queue: 5 entries still queued after this post.
 Current version: 3.12.17
+<!-- reported up to here -->
