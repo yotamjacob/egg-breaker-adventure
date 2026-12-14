@@ -40,7 +40,6 @@ Bluesky: posted entry 2026-11-27-02 (album shot): 400 items. 59 stages. 6 monkey
 https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4fkppacrs2c
 X queue: 5 entries still queued after this post.
 Current version: 3.12.17
-<!-- reported up to here -->
 ### 2026-12-14 monday (run 49216416734)
 needs-you:
 - [ ] Ads budget decision: CPI fell to 0.70 ILS (50 installs for 35.16 ILS, Dec 7-13), under the 1 ILS bar we set. PM advice: raise the daily budget 5 -> 8 ILS and keep Target CPA 1 ILS. Reply yes/no; I change nothing without your yes.
@@ -58,3 +57,4 @@ Gaps and actions:
 2. Score 3.8 is below 4.0 and we can't read star-only ratings via the API. Action: keep the review prompt as is; Thursday read the Play page star histogram to see if 1-star ratings drive it.
 3. Activation is ~97%, so first-tap is solved; the open question is day-1 return. Action: next Monday add a returning-player line (game-started newPlayer=no) to tools/umami-funnel.js.
 Current version: 3.12.17
+<!-- reported up to here -->
