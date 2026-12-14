@@ -41,3 +41,20 @@ https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4fkppacrs2c
 X queue: 5 entries still queued after this post.
 Current version: 3.12.17
 <!-- reported up to here -->
+### 2026-12-14 monday (run 49216416734)
+needs-you:
+- [ ] Ads budget decision: CPI fell to 0.70 ILS (50 installs for 35.16 ILS, Dec 7-13), under the 1 ILS bar we set. PM advice: raise the daily budget 5 -> 8 ILS and keep Target CPA 1 ILS. Reply yes/no; I change nothing without your yes.
+Egg Smash weekly: health + analytics, 2026-12-14
+Status: GREEN. Smoke Tests green, 241 tests pass (11 skipped, same as before), live sw.js CACHE_VERSION 3.12.17 = config.js. Nothing broke, nothing fixed.
+Numbers (this week vs last):
+- Google Search Dec 6-12: 17 impr / 1 click, pos 8.4 (prev 27 / 1, pos 9.6). Top: "egg breaker facebook game" 12 impr pos 6.5, 0 clicks. Top page /what-happened 14 impr, 1 click.
+- Bing Dec 6-12: 22 impr / 0 clicks (prev 32 / 2). Top week to Dec 11: "egg breaker game" 8 impr, 1 click, pos 3.
+- Play listing: SCORE NOW SHOWN 3.8 stars from 14 ratings (prev no score, 6 reviews); 1K+ downloads. No written reviews in the last 7 days, so no replies. Vitals: no data yet.
+- Umami Dec 7-14: 109 visitors (prev 97), game-started 213, first-smash 46, first-break 45. New players (clean window Dec 9-14): 36 new-player starts, 35 first-smash = 97%, first-break 97% of smashers. The 7-day line reads 121% only because Dec 7-8 predate the newPlayer flag; next week's window is clean.
+- Google Ads Dec 7-13: 35.16 ILS, 50 installs, CPI 0.70 ILS (prev 37.60 / 47 / 0.80). Daily 6-9 installs, budget-capped at ~5 ILS.
+- YouTube: Dec 13 Short live https://youtube.com/shorts/L_TvWqRXpdI ; ready Dec 16 and Dec 20.
+Gaps and actions:
+1. "egg breaker facebook game" still 0 clicks at pos 6.5 after the Dec 3 title and Dec 10 FAQ. Action: Thursday split the guide into topic pages as planned and re-check this query's CTR on Dec 21 before touching the title again.
+2. Score 3.8 is below 4.0 and we can't read star-only ratings via the API. Action: keep the review prompt as is; Thursday read the Play page star histogram to see if 1-star ratings drive it.
+3. Activation is ~97%, so first-tap is solved; the open question is day-1 return. Action: next Monday add a returning-player line (game-started newPlayer=no) to tools/umami-funnel.js.
+Current version: 3.12.17
