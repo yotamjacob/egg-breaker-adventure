@@ -40,6 +40,7 @@ status: posted
 posted: 2026-12-01
 url: https://x.com/EggSmashAdv/status/2127765797439525184
 media: clips/hype.mp4
+bsky: https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4pmmgg2uz23
 text: |
   Six monkeys. Six worlds. 400 prizes. One golden egg that refuses to break. 🥚🔨🐒
   Free, no ads, right in your browser:
