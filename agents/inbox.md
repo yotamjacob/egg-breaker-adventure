@@ -58,3 +58,12 @@ Gaps and actions:
 3. Activation is ~97%, so first-tap is solved; the open question is day-1 return. Action: next Monday add a returning-player line (game-started newPlayer=no) to tools/umami-funnel.js.
 Current version: 3.12.17
 <!-- reported up to here -->
+### 2026-12-15 xpost (run 49557791744)
+needs-you: none
+Egg Smash X: posted
+X text: This is the whole game and honestly that's the point. Tap egg, egg breaks, stuff falls out. (smash clip, entry 2026-11-27-03)
+https://x.com/EggSmashAdv/status/2132839224504447181
+Bluesky: posted entry 2026-11-29-03 (hype clip): Six monkeys. Six worlds. 400 prizes. One golden egg that refuses to break.
+https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4pmmgg2uz23
+X queue: 4 entries still queued after this post.
+Current version: 3.12.17
