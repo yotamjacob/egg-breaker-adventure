@@ -63,7 +63,9 @@ text: |
   https://www.eggbreakeradventure.com/?utm_source=x&utm_medium=social&utm_campaign=hype2
 
 ### 2026-11-27-03
-status: queued
+status: posted
+posted: 2026-12-15
+url: https://x.com/EggSmashAdv/status/2132839224504447181
 media: clips/smash.mp4
 text: |
   This is the whole game and honestly that's the point. Tap egg, egg breaks, stuff falls out. 🥚🔨
