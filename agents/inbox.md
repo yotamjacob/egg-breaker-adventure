@@ -57,7 +57,6 @@ Gaps and actions:
 2. Score 3.8 is below 4.0 and we can't read star-only ratings via the API. Action: keep the review prompt as is; Thursday read the Play page star histogram to see if 1-star ratings drive it.
 3. Activation is ~97%, so first-tap is solved; the open question is day-1 return. Action: next Monday add a returning-player line (game-started newPlayer=no) to tools/umami-funnel.js.
 Current version: 3.12.17
-<!-- reported up to here -->
 ### 2026-12-15 xpost (run 49557791744)
 needs-you: none
 Egg Smash X: posted
@@ -67,3 +66,5 @@ Bluesky: posted entry 2026-11-29-03 (hype clip): Six monkeys. Six worlds. 400 pr
 https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4pmmgg2uz23
 X queue: 4 entries still queued after this post.
 Current version: 3.12.17
+
+<!-- reported up to here -->
