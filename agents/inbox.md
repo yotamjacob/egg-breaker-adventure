@@ -68,3 +68,14 @@ X queue: 4 entries still queued after this post.
 Current version: 3.12.17
 
 <!-- reported up to here -->
+### 2026-12-17 thursday (run 49988477198)
+needs-you: none
+Egg Smash weekly: discovery + social, 2026-12-17
+Site change (v3.12.18, CI green, live): new page https://www.eggbreakeradventure.com/egg-smashing-game targeting "egg smashing game" (Bing shows it nearly every week since Oct, plus "smashing eggs game", "egg smash game online", "virtual egg smash game"). How a smash works, hits per egg, skills, the album, FAQ with schema (incl. "no real-money prizes", since Bing also shows scam "egg smash jackpot" queries). Linked from Keep reading on guide, play-online, what-happened and vs-original; sitemap + llms.txt updated. December's one new page.
+Indexing: Google 9/10 sitemap URLs indexed; /egg-breaker-guide still "Crawled - currently not indexed" (last crawl Aug 20). GSC 30d: "egg breaker facebook game" /what-happened 30 impr pos 6.3, 0 clicks; "egg breaker game" home 2 impr 1 click. Bing: submitted the new page, guide, play-online, vs-original, llms.txt (quota 100/day).
+X: queued 2 (6 queued now): hype4 with a fresh clip clips/hype-2026-12-17.mp4 (space music, frames checked) and a casual question post (1-hit eggs vs the 20-hit Black egg).
+YouTube: Dec 16 Short live https://youtube.com/shorts/wB-F9dmUvXs . Ready: Dec 20 combo, Dec 23 hype-2026-12-17, Dec 27 theegg-2026-12-17 (fresh Banana Storm take).
+Candidate replies: none (no free way to search X from here).
+Play listing: read it, facts match the game (400 items, 7 egg types, 6 monkeys, The Egg). No new listing proposal.
+Proposals waiting: 1 (Ads budget 5 -> 8 ILS/day), ask me in chat.
+Current version: 3.12.18
