@@ -37,3 +37,5 @@ DELETED the video (nrfRCbyiYgw, "Deleted video" in the uploads list) within a mi
 | clips/hype-2026-12-03.mp4 | Rage mode, 6 worlds and a whale in the album 🐳🔨 | 2026-12-13 17:00 | https://youtube.com/shorts/L_TvWqRXpdI | live |
 | clips/hype-2026-12-10.mp4 | Tap. Crack. Repeat. Until the golden egg fights back 🥚🐒 | 2026-12-16 17:00 | https://youtube.com/shorts/wB-F9dmUvXs | live |
 | clips/combo-2026-12-10.mp4 | Multiplier pops, gold rains, nine seconds of bliss 🔨✨ | 2026-12-20 17:00 | - | ready |
+| clips/hype-2026-12-17.mp4 | Pick a monkey, fill the album, meet the egg that hits back 🐒🥚 | 2026-12-23 17:00 | - | ready |
+| clips/theegg-2026-12-17.mp4 | Banana Storm! The swarm goes triple speed on the golden egg 🍌🐒 | 2026-12-27 17:00 | - | ready |
