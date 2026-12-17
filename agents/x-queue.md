@@ -93,3 +93,18 @@ media: shots/monkeys.png
 text: |
   Small tip: each monkey has its own passive bonus. One finds more gold, one more items, one pulls prizes from the next egg tier up. Swap before a big smash. 🐒
   #indiegame
+
+### 2026-12-17-01
+status: queued
+media: clips/hype-2026-12-17.mp4
+text: |
+  Pick a monkey. Fill the album. Then meet the one egg that hits back. 🐒🥚🔨
+  Free in your browser, no ads:
+  https://www.eggbreakeradventure.com/?utm_source=x&utm_medium=social&utm_campaign=hype4
+
+### 2026-12-17-02
+status: queued
+media: shots/play.png
+text: |
+  Honest question: do you go for the 1-hit eggs and keep the streak, or sink 20 hammers into the Black egg and pray? 🥚🔨
+  #indiegame
