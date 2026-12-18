@@ -98,3 +98,10 @@ https://x.com/EggSmashAdv/status/2133941427541582017
 Bluesky: already posted today (entry 2026-11-29-02), nothing new.
 X queue: 4 entries still queued after this post.
 Current version: 3.12.18
+
+### 2026-12-18 xpost (run 50333234438)
+needs-you: none
+Egg Smash X: check failed (network, not login)
+X: check failed with page.goto net::ERR_SOCKET_NOT_CONNECTED at https://x.com/home (runner network error, not a login or bot-check page). Nothing was posted. X already posted earlier today (theegg clip, https://x.com/EggSmashAdv/status/2133941427541582017), so no slot is lost; the next Tue/Fri run retries as normal. If this repeats on the next slot, refresh the login: on the Mac run `node tools/save-login.js x` in ~/egg-breaker-adventure and sign in as @EggSmashAdv.
+Bluesky: already posted today (entry 2026-11-29-02), nothing new.
+Current version: 3.12.18
