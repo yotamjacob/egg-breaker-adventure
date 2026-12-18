@@ -79,7 +79,6 @@ Play listing: read it, facts match the game (400 items, 7 egg types, 6 monkeys, 
 Proposals waiting: 1 (Ads budget 5 -> 8 ILS/day), ask me in chat.
 Current version: 3.12.18
 
-<!-- reported up to here -->
 
 ### 2026-12-18 xpost (run 50310814472)
 needs-you: none
@@ -105,3 +104,5 @@ Egg Smash X: check failed (network, not login)
 X: check failed with page.goto net::ERR_SOCKET_NOT_CONNECTED at https://x.com/home (runner network error, not a login or bot-check page). Nothing was posted. X already posted earlier today (theegg clip, https://x.com/EggSmashAdv/status/2133941427541582017), so no slot is lost; the next Tue/Fri run retries as normal. If this repeats on the next slot, refresh the login: on the Mac run `node tools/save-login.js x` in ~/egg-breaker-adventure and sign in as @EggSmashAdv.
 Bluesky: already posted today (entry 2026-11-29-02), nothing new.
 Current version: 3.12.18
+
+<!-- reported up to here -->
