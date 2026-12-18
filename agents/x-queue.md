@@ -50,6 +50,7 @@ text: |
 status: posted
 posted: 2026-12-08
 url: https://x.com/EggSmashAdv/status/2130345980826447997
+bsky: https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4x5zjfmkl2z
 text: |
   Question for egg smashers: do you save your multipliers for the rare eggs, or smash everything the second you get one? 🔨
 

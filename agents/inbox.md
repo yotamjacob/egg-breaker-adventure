@@ -80,3 +80,12 @@ Proposals waiting: 1 (Ads budget 5 -> 8 ILS/day), ask me in chat.
 Current version: 3.12.18
 
 <!-- reported up to here -->
+
+### 2026-12-18 xpost (run 50310814472)
+needs-you: none
+Egg Smash X: skipped (bot check)
+X: Cloudflare bot-protection page on the GitHub runner (not a login problem). The X entry stays queued; the clock retries within the hour, up to 3 times.
+Bluesky: posted entry 2026-11-29-02
+https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4x5zjfmkl2z
+Text: Question for egg smashers: do you save your multipliers for the rare eggs, or smash everything the second you get one? #indiedev #gamedev
+Current version: 3.12.18
