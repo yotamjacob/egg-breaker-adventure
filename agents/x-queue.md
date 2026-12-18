@@ -74,7 +74,9 @@ text: |
   #indiegame #mobilegame
 
 ### 2026-11-29-01
-status: queued
+status: posted
+posted: 2026-12-18
+url: https://x.com/EggSmashAdv/status/2133941427541582017
 media: clips/theegg.mp4
 text: |
   Somewhere in the game there's a golden egg that never breaks. You get a swarm of flying monkeys. Good luck. 🐒🥚

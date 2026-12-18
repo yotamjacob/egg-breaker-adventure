@@ -89,3 +89,12 @@ Bluesky: posted entry 2026-11-29-02
 https://bsky.app/profile/eggsmashadv.bsky.social/post/3n4x5zjfmkl2z
 Text: Question for egg smashers: do you save your multipliers for the rare eggs, or smash everything the second you get one? #indiedev #gamedev
 Current version: 3.12.18
+
+### 2026-12-18 xpost retry (run 50321753177)
+needs-you: none
+Egg Smash X: posted
+X text: Somewhere in the game there's a golden egg that never breaks. You get a swarm of flying monkeys. Good luck. #pixelart #indiegame (theegg clip, entry 2026-11-29-01)
+https://x.com/EggSmashAdv/status/2133941427541582017
+Bluesky: already posted today (entry 2026-11-29-02), nothing new.
+X queue: 4 entries still queued after this post.
+Current version: 3.12.18
